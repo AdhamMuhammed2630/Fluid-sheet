@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>EMP 031 · Fluid Dynamics Sheet Quiz (63 Verified Questions)</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-body: #334155;
+      --navy: #0f172a;
+      --sky: #0284c7;
+      --sky-bg: #e0f2fe;
+      --sky-soft: #f0f9ff;
+      --sky-border: #bae6fd;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-dark: #065f46;
+      --rose: #e11d48;
+      --rose-bg: #fff1f2;
+      --rose-border: #fecdd3;
+      --rose-dark: #9f1239;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-dark: #92400e;
+    }
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .hidden { display: none !important; }
+    .container { width: 100%; max-width: 768px; margin: 0 auto; padding-left: 12px; padding-right: 12px; }
+    @media (min-width: 640px) { .container { padding-left: 20px; padding-right: 20px; } }
+
+    /* Sticky Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .header-inner { padding-top: 10px; padding-bottom: 8px; }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-wrap { min-width: 0; flex: 1; }
+    .brand-line { display: flex; align-items: center; gap: 6px; }
+    .course-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--sky-bg);
+      color: #075985;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+    .app-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 640px) { .app-title { font-size: 16px; } }
+    .app-sub { display: none; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    @media (min-width: 640px) { .app-sub { display: block; } }
+
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-soft);
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .stat-c { color: var(--emerald); }
+    .stat-w { color: var(--rose); }
+    .stat-sep { color: var(--border-strong); }
+    .stat-pct { color: var(--text-body); display: none; }
+    @media (min-width: 400px) { .stat-pct { display: inline; } }
+
+    .btn-report {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--rose-bg);
+      color: var(--rose-dark);
+      border: 1px solid var(--rose-border);
+    }
+    .btn-report:active { transform: scale(0.96); }
+    .badge-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .btn-grid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .btn-grid:active { transform: scale(0.96); }
+
+    .progress-track {
+      margin-top: 8px;
+      height: 6px;
+      width: 100%;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-correct { height: 100%; background: #10b981; transition: width 0.3s ease; }
+    .bar-wrong { height: 100%; background: #f43f5e; transition: width 0.3s ease; }
+
+    /* Filter Bar */
+    .filter-wrap { padding-bottom: 8px; }
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      flex-shrink: 0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--text-body);
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .filter-chip.active {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Main Content */
+    .main-area { flex: 1; padding-top: 12px; }
+
+    /* Interactive Question Timeline */
+    .timeline-box {
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .timeline-row { display: flex; align-items: center; gap: 6px; }
+    .tl-arrow {
+      display: none;
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--text-body);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .tl-arrow:hover { background: var(--border); }
+    @media (min-width: 640px) { .tl-arrow { display: inline-flex; } }
+    .tl-track {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      padding: 4px 2px;
+      scroll-behavior: smooth;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tl-track::-webkit-scrollbar { display: none; }
+    .tl-line {
+      height: 2px;
+      width: 12px;
+      flex-shrink: 0;
+      background: var(--border);
+    }
+    @media (min-width: 640px) { .tl-line { width: 16px; } }
+    .tl-line.ok { background: #6ee7b7; }
+    .tl-line.bad { background: #fda4af; }
+    .tl-node {
+      flex-shrink: 0;
+      height: 32px;
+      min-width: 36px;
+      padding: 0 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .tl-node.ok { background: var(--emerald-bg); border-color: #34d399; color: var(--emerald-dark); }
+    .tl-node.bad { background: var(--rose-bg); border-color: #fb7185; color: var(--rose-dark); }
+    .tl-node.current {
+      background: var(--navy);
+      border-color: #0ea5e9;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.28);
+      transform: scale(1.06);
+    }
+    .tl-node.current.ok { background: var(--emerald); }
+    .tl-node.current.bad { background: var(--rose); }
+
+    /* Empty State */
+    .empty-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 20px;
+      text-align: center;
+    }
+    .empty-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .empty-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: var(--sky);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .q-card-head {
+      padding: 12px 16px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    @media (min-width: 640px) { .q-card-head { padding: 14px 24px; } }
+    .q-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .q-num-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .q-topic-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--sky-bg);
+      color: #075985;
+    }
+    .q-counter { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+
+    .q-card-body { padding: 16px; }
+    @media (min-width: 640px) { .q-card-body { padding: 24px; } }
+
+    .given-box {
+      margin-bottom: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--sky-soft);
+      border: 1px solid var(--sky-border);
+      font-size: 13px;
+      color: #0c4a6e;
+    }
+    .given-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0369a1;
+      margin-bottom: 3px;
+    }
+    .q-text {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) { .q-text { font-size: 18px; } }
+
+    .q-diagram {
+      margin-bottom: 18px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }
+    .q-diagram svg { width: 100%; max-width: 320px; height: auto; }
+
+    /* Options */
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .opt-btn:hover:not(.locked) { border-color: #38bdf8; background: var(--sky-soft); }
+    .opt-btn:active { transform: scale(0.99); }
+    .opt-btn.correct { border-color: #10b981; background: var(--emerald-bg); }
+    .opt-btn.wrong { border-color: #f43f5e; background: var(--rose-bg); }
+    .opt-btn.dim { border-color: var(--border); background: var(--bg); opacity: 0.72; }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--surface-soft);
+      color: var(--text-body);
+    }
+    .opt-btn.correct .opt-letter { background: var(--emerald); color: #ffffff; }
+    .opt-btn.wrong .opt-letter { background: var(--rose); color: #ffffff; }
+    .opt-text { flex: 1; font-size: 15px; font-weight: 500; color: var(--text); padding-top: 2px; line-height: 1.4; }
+    .opt-mark { flex-shrink: 0; font-size: 15px; font-weight: 800; padding-top: 2px; }
+    .opt-mark.ok { color: var(--emerald); }
+    .opt-mark.bad { color: var(--rose); }
+
+    /* Solution Section */
+    .solution-wrap { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; animation: fadeUp 0.22s ease-out both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .verdict {
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .verdict.ok { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-dark); }
+    .verdict.bad { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-dark); }
+    .verdict-icon {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .verdict.ok .verdict-icon { background: var(--emerald); }
+    .verdict.bad .verdict-icon { background: var(--rose); }
+    .verdict-title { font-weight: 800; font-size: 14px; }
+    .verdict-sub { font-size: 12px; margin-top: 2px; opacity: 0.9; }
+
+    .sheet-note {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-dark);
+      font-size: 13px;
+    }
+    .sheet-note strong { font-weight: 800; }
+
+    .sol-box {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 14px 16px;
+    }
+    .sol-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .sol-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text); }
+    .verified-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      background: #d1fae5;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .steps-list { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: #1e293b; }
+
+    .notes-box {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 16px;
+    }
+    .notes-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .note-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      color: var(--text-body);
+    }
+    .note-item.ok { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-dark); }
+    .note-item.bad { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-dark); }
+    .note-letter { font-weight: 800; margin-right: 6px; }
+
+    /* Sticky Bottom Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    .bottom-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-right: 62px;
+    }
+    @media (min-width: 640px) { .bottom-inner { padding-right: 124px; } }
+    .btn-nav {
+      flex: 1;
+      max-width: 125px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .btn-prev { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-body); }
+    .btn-next { background: var(--navy); color: #ffffff; }
+    .btn-retry { padding: 10px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+    .btn-retry:hover { background: var(--surface-soft); color: var(--text); }
+
+    /* Floating Ask Gemini Button */
+    .gemini-grad {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      color: #ffffff;
+    }
+    .fab-gemini {
+      position: fixed;
+      bottom: 10px;
+      right: 12px;
+      z-index: 30;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+    }
+    .fab-gemini:active { transform: scale(0.95); }
+    .fab-gemini svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .fab-label-full { display: none; }
+    .fab-label-short { display: inline; }
+    @media (min-width: 640px) {
+      .fab-gemini { right: 20px; }
+      .fab-label-full { display: inline; }
+      .fab-label-short { display: none; }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 16px; } }
+    .modal-sheet {
+      background: var(--surface);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 20px 20px 0 0;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-direction: column;
+      max-height: 86vh;
+      animation: fadeUp 0.2s ease-out both;
+    }
+    @media (min-width: 640px) { .modal-sheet { border-radius: 18px; } }
+    .modal-head {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head.dark { background: var(--navy); color: #ffffff; border-bottom: none; }
+    .modal-head.gemini { border-bottom: none; }
+    .modal-title { font-size: 14px; font-weight: 800; }
+    .modal-sub { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+    .btn-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: rgba(148, 163, 184, 0.22);
+    }
+    .modal-body { padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .modal-foot {
+      padding: 12px 16px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Hint & AI Input */
+    .hint-box {
+      border-radius: 12px;
+      border: 1px solid var(--amber-border);
+      background: var(--amber-bg);
+      padding: 12px;
+    }
+    .hint-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .hint-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--amber-dark); }
+    .hint-toggle { font-size: 12px; font-weight: 800; color: #b45309; text-decoration: underline; }
+    .hint-text { margin-top: 8px; font-size: 13px; color: #78350f; }
+
+    .ai-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-body); margin-bottom: 6px; }
+    .ai-textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+    }
+    .ai-textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .ai-chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--text-body);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .ai-chip:hover { background: var(--border); }
+    .btn-full {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-outline-full {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-body);
+    }
+    .helper-foot { font-size: 11px; color: var(--text-muted); text-align: center; }
+
+    /* Grid */
+    .q-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+    @media (min-width: 640px) { .q-grid { grid-template-columns: repeat(9, 1fr); } }
+    .grid-tile {
+      height: 38px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-body);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .grid-tile.ok { background: #10b981; border-color: #059669; color: #ffffff; }
+    .grid-tile.bad { background: #f43f5e; border-color: #e11d48; color: #ffffff; }
+    .grid-tile.current { box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0ea5e9; }
+
+    .legend { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .legend-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+    .btn-danger-soft {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--rose-bg);
+      color: var(--rose-dark);
+      border: 1px solid var(--rose-border);
+    }
+
+    /* Report */
+    .rep-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+    .rep-card { padding: 12px 6px; border-radius: 12px; border: 1px solid var(--border); }
+    .rep-card.c { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-dark); }
+    .rep-card.w { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-dark); }
+    .rep-card.a { background: var(--sky-soft); border-color: var(--sky-border); color: #0369a1; }
+    .rep-val { font-size: 20px; font-weight: 800; }
+    .rep-lbl { font-size: 11px; font-weight: 700; }
+
+    .sec-kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 8px; }
+    .topic-row { padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); margin-bottom: 8px; }
+    .topic-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+    .topic-bar { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .topic-bar-fill { height: 100%; background: #10b981; }
+
+    .wrong-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--rose-border);
+      background: var(--rose-bg);
+      margin-bottom: 8px;
+    }
+    .wrong-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 800; color: var(--rose-dark); margin-bottom: 4px; }
+    .wrong-q { font-size: 12px; color: var(--text-body); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Confirm Dialog */
+    .dialog-box {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 360px;
+      width: calc(100% - 32px);
+      padding: 20px;
+      margin: auto;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.3);
+    }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+    .btn-cancel { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border-strong); font-size: 13px; font-weight: 700; color: var(--text-body); }
+    .btn-danger { padding: 8px 14px; border-radius: 10px; background: var(--rose); color: #ffffff; font-size: 13px; font-weight: 800; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.3);
+      text-align: center;
+      max-width: 90vw;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Bar -->
+  <header class="top-header">
+    <div class="container header-inner">
+      <div class="header-row">
+        <div class="brand-wrap">
+          <div class="brand-line">
+            <span class="course-badge">EMP 031</span>
+            <h1 class="app-title">Fluid Dynamics Sheet</h1>
+          </div>
+          <p class="app-sub">63 Verified Syllabus Questions (Q1–13, Q17–66 · Pitot &amp; Viscosity Excluded)</p>
+        </div>
+
+        <div class="header-actions">
+          <div class="stat-pill" title="Score summary">
+            <span class="stat-c" id="statCorrect">0✓</span>
+            <span class="stat-sep">|</span>
+            <span class="stat-w" id="statWrong">0✗</span>
+            <span class="stat-sep stat-pct">|</span>
+            <span class="stat-pct" id="statPct">0%</span>
+          </div>
+          <button id="btnOpenReport" type="button" class="btn-report">
+            <span>Report</span>
+            <span id="badgeWrongCount" class="badge-count">0</span>
+          </button>
+          <button id="btnOpenGrid" type="button" class="btn-grid" aria-label="All questions">Grid</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-track">
+        <div id="barCorrect" class="bar-correct" style="width: 0%"></div>
+        <div id="barWrong" class="bar-wrong" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Topic Filter Bar -->
+    <div class="container filter-wrap">
+      <div id="filterBar" class="filter-bar"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="container main-area">
+    <!-- Interactive Question Timeline -->
+    <section id="timelineSection" class="timeline-box">
+      <div class="timeline-row">
+        <button id="btnTimelineLeft" type="button" aria-label="Scroll timeline left" class="tl-arrow">‹</button>
+        <div id="timelineTrack" class="tl-track"></div>
+        <button id="btnTimelineRight" type="button" aria-label="Scroll timeline right" class="tl-arrow">›</button>
+      </div>
+    </section>
+
+    <div id="emptyFilterState" class="empty-card hidden">
+      <p class="empty-title" id="emptyFilterTitle">No questions in this filter</p>
+      <p class="empty-desc" id="emptyFilterDesc">Switch back to All Questions to keep practicing.</p>
+      <button id="btnResetFilter" type="button" class="btn-primary">Show All 63 Questions</button>
+    </div>
+
+    <article id="questionCard" class="q-card">
+      <div class="q-card-head">
+        <div class="q-badges">
+          <span id="qNumberBadge" class="q-num-badge">Sheet Q1</span>
+          <span id="qTopicBadge" class="q-topic-badge">Foundations &amp; Continuity</span>
+        </div>
+        <span id="qCounter" class="q-counter">1 / 63</span>
+      </div>
+
+      <div class="q-card-body">
+        <div id="givenBox" class="given-box hidden">
+          <div class="given-title">Linked Problem Data</div>
+          <p id="givenText"></p>
+        </div>
+
+        <h2 id="qText" class="q-text"></h2>
+        <div id="qDiagram" class="q-diagram hidden"></div>
+        <div id="optionsList" class="options-list"></div>
+
+        <div id="solutionSection" class="solution-wrap hidden">
+          <div id="verdictBanner" class="verdict"></div>
+
+          <div id="sheetNoteBox" class="sheet-note hidden">
+            <strong>Note on Sheet Key: </strong>
+            <span id="sheetNoteText"></span>
+          </div>
+
+          <div class="sol-box">
+            <div class="sol-head">
+              <h3 class="sol-title">Step-by-Step Solution</h3>
+              <span class="verified-pill">Verified</span>
+            </div>
+            <ol id="stepsList" class="steps-list"></ol>
+          </div>
+
+          <div class="notes-box">
+            <h3 class="sol-title">Why Each Option Is Right or Wrong</h3>
+            <div id="optionNotesList" class="notes-list"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Sticky Bottom Navigation Bar -->
+  <nav class="bottom-nav">
+    <div class="container bottom-inner">
+      <button id="btnPrev" type="button" class="btn-nav btn-prev">← Prev</button>
+      <button id="btnClearOne" type="button" class="btn-retry">Retry Q</button>
+      <button id="btnNext" type="button" class="btn-nav btn-next">Next →</button>
+    </div>
+  </nav>
+
+  <!-- Floating Ask Gemini Button -->
+  <button id="fabGemini" type="button" aria-label="Ask Gemini Assistant" class="fab-gemini gemini-grad">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+    </svg>
+    <span class="fab-label-full">Ask Gemini</span>
+    <span class="fab-label-short">AI</span>
+  </button>
+
+  <!-- Ask Gemini Modal -->
+  <div id="geminiModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head gemini gemini-grad">
+        <div>
+          <h3 class="modal-title">Study Assistant · <span id="aiModalQNum">Q1</span></h3>
+          <p class="modal-sub">Works offline · Instant Hint or 1-Click Gemini Copy</p>
+        </div>
+        <button id="btnCloseGemini" type="button" class="btn-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="hint-box">
+          <div class="hint-head">
+            <span class="hint-label">Quick Hint (No Spoiler)</span>
+            <button id="btnToggleHint" type="button" class="hint-toggle">Show Hint</button>
+          </div>
+          <p id="aiHintText" class="hint-text hidden"></p>
+        </div>
+
+        <div>
+          <label for="aiCustomPrompt" class="ai-label">What do you want to ask Gemini about this question? (Optional)</label>
+          <textarea id="aiCustomPrompt" rows="2" class="ai-textarea" placeholder="مثلاً: اشرحلي السؤال ده بالعامية المصرية خطوة خطوة، أو ليه اخترنا القانون ده؟"></textarea>
+          <div class="chips-wrap">
+            <button type="button" class="ai-chip" data-prompt="اشرحلي السؤال ده بالتفصيل بالعامية المصرية خطوة خطوة من غير ما تفوّت أي تحويلة وحدة.">شرح بالعامية خطوة بخطوة</button>
+            <button type="button" class="ai-chip" data-prompt="ليه اختياري كان غلط وإيه التريكة اللي وقعت فيها في السؤال ده؟">ليه اختياري غلط؟</button>
+            <button type="button" class="ai-chip" data-prompt="اديني مسألة تانية شبيهة بدي بنفس الفكرة عشان أتدرب عليها.">مسألة شبيهة للتدريب</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button id="btnCopyOpenGemini" type="button" class="btn-full gemini-grad">
+            <span>Copy Question &amp; Open Gemini</span>
+            <span>↗</span>
+          </button>
+          <button id="btnCopyPromptOnly" type="button" class="btn-outline-full">
+            Copy Prompt Only (Without Opening New Tab)
+          </button>
+        </div>
+        <p class="helper-foot">When Gemini opens, just tap the chat box → <strong>Paste</strong> → <strong>Send</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Question Navigator Grid Modal -->
+  <div id="gridModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">All 63 Syllabus Questions</h3>
+          <p class="modal-sub">Tap any number to jump · Q14–16 &amp; Q67–103 excluded</p>
+        </div>
+        <button id="btnCloseGrid" type="button" class="btn-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="gridContainer" class="q-grid"></div>
+      </div>
+      <div class="modal-foot">
+        <div class="legend">
+          <span><span class="legend-dot" style="background:#10b981;"></span>Right</span>
+          <span><span class="legend-dot" style="background:#f43f5e;"></span>Wrong</span>
+          <span><span class="legend-dot" style="background:#cbd5e1;"></span>Left</span>
+        </div>
+        <button id="btnAskResetAll" type="button" class="btn-danger-soft">Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wrong Answers & Score Diagnostic Report Modal -->
+  <div id="reportModal" class="modal-backdrop hidden">
+    <div class="modal-sheet">
+      <div class="modal-head dark">
+        <div>
+          <h3 class="modal-title">Performance &amp; Wrong-Answers Report</h3>
+          <p class="modal-sub">Copy your mistakes and paste them to Gemini for a custom study plan</p>
+        </div>
+        <button id="btnCloseReport" type="button" class="btn-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="rep-cards">
+          <div class="rep-card c"><div class="rep-val" id="repCorrect">0</div><div class="rep-lbl">Correct</div></div>
+          <div class="rep-card w"><div class="rep-val" id="repWrong">0</div><div class="rep-lbl">Wrong</div></div>
+          <div class="rep-card a"><div class="rep-val" id="repAcc">0%</div><div class="rep-lbl">Accuracy</div></div>
+        </div>
+
+        <div>
+          <h4 class="sec-kicker">Topic Breakdown</h4>
+          <div id="topicBreakdown"></div>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <h4 class="sec-kicker" style="margin-bottom:0;">Wrong Questions</h4>
+            <button id="btnPracticeWrong" type="button" class="hidden" style="font-size:12px;font-weight:800;color:#0369a1;text-decoration:underline;">Filter Wrong Only</button>
+          </div>
+          <div id="wrongListContainer"></div>
+        </div>
+      </div>
+      <div class="modal-foot" style="flex-direction:column;align-items:stretch;">
+        <button id="btnCopyWrongReport" type="button" class="btn-full gemini-grad">Copy Wrong Questions Report for Gemini</button>
+        <p class="helper-foot">Paste the copied report into Gemini chat to see which concepts &amp; traps to review.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Page Confirm Reset Modal -->
+  <div id="resetConfirmModal" class="modal-backdrop hidden">
+    <div class="dialog-box">
+      <h3 style="font-size:16px;font-weight:800;margin-bottom:6px;">Reset all 63 answers?</h3>
+      <p style="font-size:14px;color:var(--text-muted);">This clears your saved score and starts fresh from Sheet Q1.</p>
+      <div class="dialog-actions">
+        <button id="btnCancelReset" type="button" class="btn-cancel">Cancel</button>
+        <button id="btnConfirmReset" type="button" class="btn-danger">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "topic": "Foundations & Continuity", "text": "An incompressible fluid is the one which", "options": ["its volume is constant and does not depend on its kind of motion.", "its kind of motion is always laminar.", "the pressure acting on the fluid is constant.", "its density is constant and independent of the pressure acting on it.", "its viscosity is constant and independent of its temperature."], "answer": 3, "hint": "Recall the definition of the first condition of ideal flow: what stays constant when you push on a liquid with a syringe?", "steps": ["By definition, an incompressible fluid resists compression: changing the applied pressure does not change how tightly its molecules are packed.", "Therefore, its density ρ = m/V remains constant everywhere in the flow (ρ₁ = ρ₂ = ρ), independent of the applied pressure.", "Liquids (like water and oil) are treated as incompressible, whereas gases are compressible."], "optionNotes": ["Wrong — 'volume is constant' is incomplete and mentions 'kind of motion' instead of pressure; a fixed mass has constant volume only because its density ρ is independent of pressure.", "Wrong — Laminar vs. turbulent describes the flow pattern (streamlines), not compressibility. An incompressible fluid can still flow turbulently.", "Wrong — Pressure DOES vary along an incompressible flow (for example, pressure drops in a Venturi constriction!).", "Correct — Constant density ρ independent of applied pressure is the exact textbook definition of an incompressible fluid.", "Wrong — Viscosity measures internal friction (ideal fluids have η = 0) and is unrelated to compressibility."]}, {"id": 2, "topic": "Foundations & Continuity", "text": "A water hose (2 cm) in diameter is used to fill a (0.07 m³) bucket. If it takes a minute to fill the bucket, the speed, in m/s, at which water leaves the hose is", "options": ["2.4 × 10⁻³", "6.89", "3.71", "0.24", "1.20"], "answer": 2, "hint": "First find volume flow rate Q = V / t (convert 1 min to 60 s), then use Q = A · v where A = π r² (radius r = D/2 = 0.01 m).", "steps": ["Convert all given values to SI units: D = 2 cm = 0.02 m → radius r = D/2 = 0.01 m; V = 0.07 m³; t = 1 min = 60 s.", "Calculate volume flow rate: Q = V / t = 0.07 / 60 = 1.1667 × 10⁻³ m³/s.", "Calculate cross-sectional area of the hose: A = π r² = π × (0.01)² = 3.1416 × 10⁻⁴ m².", "Use Q = A · v to solve for exit speed: v = Q / A = (1.1667 × 10⁻³) / (3.1416 × 10⁻⁴) = 3.714 m/s ≈ 3.71 m/s."], "optionNotes": ["Wrong — Too small by a factor of ~1500; typically results from forgetting to convert cm² to m² or dividing by 60 twice.", "Wrong — Does not match Q/A; comes from an arithmetic/radius error.", "Correct — Q = 0.07/60 = 1.167×10⁻³ m³/s divided by A = π(0.01)² = 3.142×10⁻⁴ m² gives 3.71 m/s.", "Wrong — Off by a factor of ~15; happens if you use diameter squared improperly or misplace a decimal in r.", "Wrong — Close to Q × 1000 (1.17 L/s), which is the flow rate in liters/second rather than the speed in m/s."]}, {"id": 3, "topic": "Foundations & Continuity", "givenFrom": "From Q2: Original hose diameter D₁ = 2 cm (radius r₁ = 1 cm = 0.01 m = 10⁻² m).", "text": "In the previous problem, as the hose is fitted with a nozzle, the exit velocity is doubled while the flow rate is reduced to half its original value. The nozzle's radius, in m, is", "options": ["5 × 10⁻³", "6 × 10⁻³", "10⁻²", "4 × 10⁻²", "3 × 10⁻³"], "answer": 0, "hint": "Write A_new = Q_new / v_new in terms of the original A₁ = Q₁ / v₁, then take the square root to get the radius ratio!", "steps": ["From Q2, the original hose radius is r₁ = D₁/2 = 1 cm = 10⁻² m, with Q₁ = A₁ v₁.", "For the nozzle: v_new = 2 v₁ and Q_new = ½ Q₁.", "Find the new cross-sectional area: A_new = Q_new / v_new = (½ Q₁) / (2 v₁) = ¼ (Q₁ / v₁) = ¼ A₁.", "Since A = π r², we have π r_new² = ¼ π r₁² → r_new² = ¼ r₁² → r_new = ½ r₁.", "Substitute r₁ = 10⁻² m: r_new = ½ × 10⁻² m = 0.5 × 10⁻² m = 5 × 10⁻³ m."], "optionNotes": ["Correct — Area drops to 1/4, so radius drops to √(1/4) = 1/2 of 0.01 m, giving 5 × 10⁻³ m.", "Wrong — Does not satisfy r_new = r₁/2.", "Wrong — 10⁻² m is the ORIGINAL hose radius r₁ (unchanged), or the new diameter instead of the new radius.", "Wrong — 4 × 10⁻² m is 4 times larger instead of smaller; you inverted the area ratio and forgot the square root.", "Wrong — Does not match r₁/2 = 5 × 10⁻³ m."]}, {"id": 4, "topic": "Foundations & Continuity", "text": "Water flows through a fire hose of diameter (6.35 cm) at a rate of (0.012 m³/s). The fire hose ends in a nozzle of an inner diameter of (2.20 cm). What is the speed, in m/s, with which water exits the nozzle?", "options": ["3.157 × 10⁻²", "0.3157", "315.7", "3.157", "31.57"], "answer": 4, "hint": "Q is constant everywhere! You don't even need the 6.35 cm hose diameter — just compute v₂ = Q / A₂ directly.", "steps": ["By continuity, the volume flow rate Q = 0.012 m³/s is the same in the hose and at the nozzle exit (the 6.35 cm hose diameter is extra information).", "Convert nozzle diameter to radius in meters: D₂ = 2.20 cm = 0.0220 m → r₂ = D₂/2 = 0.0110 m.", "Compute nozzle cross-sectional area: A₂ = π r₂² = π × (0.0110)² = 3.8013 × 10⁻⁴ m².", "Solve for exit speed: v₂ = Q / A₂ = 0.012 / (3.8013 × 10⁻⁴) = 31.568 m/s ≈ 31.57 m/s."], "optionNotes": ["Wrong — Off by 10⁻³; classic unit conversion error with cm → m.", "Wrong — Off by 10⁻²; happens if you forget to square the 10⁻² factor when converting cm² to m².", "Wrong — Off by 10×; decimal point shifted one place to the right.", "Wrong — Off by 10⁻¹; decimal point shifted one place to the left.", "Correct — v₂ = 0.012 / [π (0.011)²] = 31.57 m/s."]}, {"id": 5, "topic": "Bernoulli & Pipes", "text": "Bernoulli's equation is another form of the principle of", "options": ["conservation of mass", "conservation of matter", "conservation of energy", "conservation of momentum", "No listed energy"], "answer": 2, "hint": "Think about how we derived Bernoulli's equation: W_net = ΔKE + ΔPE.", "steps": ["Bernoulli's equation is derived directly from the Work-Energy Theorem (W_net = ΔKE + ΔPE) for a non-viscous, incompressible, steady fluid.", "Each term in P + ρgh + ½ρv² = const represents an energy per unit volume (pressure work energy, gravitational potential energy, and kinetic energy).", "Therefore, Bernoulli's equation is a statement of Conservation of Energy."], "optionNotes": ["Wrong — Conservation of mass gives the Continuity Equation (A₁v₁ = A₂v₂), not Bernoulli's equation.", "Wrong — Same as conservation of mass; that corresponds to the Continuity Equation.", "Correct — Bernoulli's equation expresses Conservation of Energy (Work-Energy Theorem) for an ideal fluid.", "Wrong — Conservation of momentum is used for fluid forces on bends/jets (Euler/Navier-Stokes), not Bernoulli's scalar energy equation.", "Wrong — Option (C) correctly states conservation of energy."]}, {"id": 6, "topic": "Bernoulli & Pipes", "text": "An ideal liquid flows through a horizontal constricted pipe from cross section (1) with radius 2 cm to cross section (2) with radius 5 cm. If (Q) is the volume flow rate and (ρ) is the fluid's density, which of the following relations are correct?", "options": ["v₁ > v₂, ρ₁ > ρ₂", "Q₁ > Q₂, P₁ > P₂", "Q₁ = Q₂, P₁ > P₂", "Q₁ = Q₂, P₁ < P₂", "v₁ > v₂, Q₁ > Q₂"], "answer": 3, "hint": "Notice carefully: Section (1) is NARROWER (2 cm) and Section (2) is WIDER (5 cm)! Narrower = faster = lower pressure.", "steps": ["Check radii carefully: r₁ = 2 cm < r₂ = 5 cm, so A₁ < A₂ (section 1 is the narrow section, section 2 is wider).", "For an ideal (incompressible) liquid, density is constant (ρ₁ = ρ₂) and volume flow rate is constant by Continuity: Q₁ = Q₂.", "Since A₁ v₁ = A₂ v₂ and A₁ < A₂, the liquid moves faster in the narrower section: v₁ > v₂.", "Apply horizontal Bernoulli (P₁ + ½ρv₁² = P₂ + ½ρv₂²): higher speed means lower pressure, so v₁ > v₂ implies P₁ < P₂."], "optionNotes": ["Wrong — Ideal liquids are incompressible, so ρ₁ = ρ₂ (never ρ₁ > ρ₂).", "Wrong — Both parts are wrong: Q₁ = Q₂ (continuity) and P₁ < P₂ (narrow section has lower pressure).", "Wrong — Q₁ = Q₂ is right, but P₁ > P₂ is backwards because section (1) is narrower (faster), so its pressure is lower.", "Correct — Continuity gives Q₁ = Q₂, and since r₁ < r₂, v₁ > v₂, so horizontal Bernoulli gives P₁ < P₂.", "Wrong — v₁ > v₂ is true, but Q₁ must equal Q₂ (continuity), never Q₁ > Q₂."]}, {"id": 7, "topic": "Bernoulli & Pipes", "text": "An ideal liquid flows through a horizontal constricted pipe from cross section (2) with speed (2 m/s) to cross section (1) with speed (5 m/s). If (Q) is the volume flow rate, (A) is the cross-sectional area and (P) is the fluid's pressure, which of the following relations are correct?", "options": ["A₂ < A₁, P₁ > P₂", "Q₁ = Q₂, P₁ > P₂", "Q₂ < Q₁, P₁ > P₂", "A₁ = A₂, Q₁ < Q₂", "A₁ < A₂, P₁ < P₂"], "answer": 4, "hint": "Section (1) has the HIGHER speed (5 m/s vs 2 m/s). Higher speed means SMALLER area and LOWER pressure.", "steps": ["Compare speeds: v₁ = 5 m/s > v₂ = 2 m/s.", "By Continuity (A₁ v₁ = A₂ v₂ = Q): since v₁ > v₂, section (1) must have the smaller area → A₁ < A₂ (and Q₁ = Q₂).", "By horizontal Bernoulli (P₁ + ½ρv₁² = P₂ + ½ρv₂²): higher speed means lower static pressure → P₁ < P₂.", "Combining both verified inequalities gives: A₁ < A₂ and P₁ < P₂."], "optionNotes": ["Wrong — Both inequalities are reversed: faster section (1) has smaller area (A₁ < A₂) and lower pressure (P₁ < P₂).", "Wrong — Q₁ = Q₂ is true, but P₁ > P₂ is false because v₁ > v₂ forces P₁ < P₂.", "Wrong — Q is always constant (Q₁ = Q₂), and P₁ < P₂.", "Wrong — Neither A₁ = A₂ (speeds differ) nor Q₁ < Q₂ (continuity requires Q₁ = Q₂) can hold.", "Correct — Faster speed at section (1) directly implies narrower area (A₁ < A₂) and lower pressure (P₁ < P₂)."]}, {"id": 8, "topic": "Bernoulli & Pipes", "text": "An ideal liquid flows through a horizontal constricted pipe from cross section (1) with radius (5 cm) to a constriction (2) with radius 3 cm. If (Q) is the volume flow rate, (P) is the fluid's pressure and (v) is the fluid's speed, which of the following relations are correct?", "options": ["v₁ < v₂, P₁ < P₂", "v₂ > v₁, Q₁ < Q₂", "v₁ < v₂, P₁ > P₂", "v₁ > v₂, Q₁ = Q₂", "Q₂ = Q₁, P₁ < P₂"], "answer": 2, "hint": "Here section (1) is WIDER (5 cm) and section (2) is NARROWER (3 cm). Wider = slower = higher pressure.", "steps": ["Compare areas: r₁ = 5 cm > r₂ = 3 cm, so A₁ > A₂.", "By Continuity (A₁ v₁ = A₂ v₂): wider area means lower speed, so v₁ < v₂.", "By horizontal Bernoulli (P₁ + ½ρv₁² = P₂ + ½ρv₂²): lower speed means higher pressure, so P₁ > P₂.", "Thus v₁ < v₂ and P₁ > P₂."], "optionNotes": ["Wrong — v₁ < v₂ is right, but P₁ < P₂ reverses Bernoulli's law (slower flow has HIGHER pressure).", "Wrong — v₂ > v₁ is right, but continuity requires Q₁ = Q₂, never Q₁ < Q₂.", "Correct — Wider section (1) has slower speed (v₁ < v₂) and higher pressure (P₁ > P₂).", "Wrong — Q₁ = Q₂ is right, but v₁ > v₂ is backwards because section (1) is wider.", "Wrong — Q₂ = Q₁ is right, but P₁ > P₂ (not P₁ < P₂)."]}, {"id": 9, "topic": "Bernoulli & Pipes", "text": "An ideal fluid passes in a horizontal pipe that ends with a constriction. The sum of the kinetic energy per unit volume and the fluid's pressure at the two cross sections is", "options": ["constant irrespective of the radius of the tube", "zero", "decreasing at the constriction", "increasing at the constriction", "the same as the potential energy per unit volume"], "answer": 0, "hint": "Write Bernoulli's equation for a horizontal pipe (h₁ = h₂) and see what happens to the ρgh terms.", "steps": ["Start with Bernoulli's equation (energy per unit volume): P₁ + ρgh₁ + ½ρv₁² = P₂ + ρgh₂ + ½ρv₂².", "Because the pipe is horizontal, h₁ = h₂, so the potential energy terms ρgh₁ and ρgh₂ cancel out.", "This leaves: P + ½ρv² = constant.", "Even when the radius changes at the constriction, P decreases by the exact same amount that ½ρv² increases, so their sum stays constant everywhere."], "optionNotes": ["Correct — For horizontal ideal flow, P + ½ρv² = const regardless of how the radius changes.", "Wrong — Both pressure P and kinetic energy per unit volume ½ρv² are positive quantities, so their sum is positive, never zero.", "Wrong — Static pressure P decreases at the constriction, but ½ρv² increases equally so their SUM stays constant.", "Wrong — ½ρv² increases at the constriction, but P drops equally so their SUM stays constant.", "Wrong — Potential energy per unit volume ρgh depends on the arbitrary reference level and is not equal to P + ½ρv²."]}, {"id": 10, "topic": "Foundations & Continuity", "text": "A sprinkler has (20) circular openings, each with a (1-mm) radius. The sprinkler is connected to a pipe with radius (8 mm). If the speed of water in the pipe is (3 m/s), the exit speed, in cm/s, through one opening is", "options": ["192", "224", "960", "300", "810"], "answer": 2, "hint": "Use multi-opening continuity: A₁ v₁ = N · A₂ v₂ (with N = 20). Remember to convert the final answer from m/s to cm/s!", "steps": ["Write Continuity for a main pipe feeding N = 20 identical openings: A₁ v₁ = N · A₂ v₂.", "Since A = π r², π cancels from both sides: r₁² v₁ = N · r₂² v₂.", "Substitute r₁ = 8 mm, r₂ = 1 mm, N = 20, v₁ = 3 m/s (mm² cancels in the ratio!): v₂ = v₁ · (r₁² / (N · r₂²)) = 3 × (8² / (20 × 1²)) = 3 × (64 / 20) = 192 / 20 = 9.6 m/s.", "Convert exit speed to cm/s as requested: v₂ = 9.6 m/s × 100 = 960 cm/s."], "optionNotes": ["Wrong — 192 is 3 × 64 (you forgot to divide by N = 20 and forgot ×100, or divided by 100 instead).", "Wrong — Arithmetic error in computing r₁² / (N r₂²).", "Correct — v₂ = 3 × (64 / 20) = 9.6 m/s = 960 cm/s.", "Wrong — 300 cm/s is just the pipe speed (3 m/s) converted to cm/s without applying continuity.", "Wrong — Does not match 3 × (64/20) × 100 = 960 cm/s."]}, {"id": 11, "topic": "Foundations & Continuity", "givenFrom": "From Q10: Main pipe radius r₁ = 8 mm = 8 × 10⁻³ m, original pipe speed v₁ = 3 m/s, N = 20 identical openings (r₂ = 1 mm).", "text": "In the previous problem, if the speed in the pipe is doubled, the flow rate, in m³/s, through one opening is", "options": ["5 × 10⁻⁴", "3 × 10⁻⁶", "5 × 10⁻⁶", "6 × 10⁻⁵", "10⁻³"], "answer": 3, "hint": "Doubling pipe speed gives v₁_new = 6 m/s. Compute total Q_total = A₁ · v₁_new, then divide by 20 openings!", "steps": ["New pipe speed: v₁_new = 2 × 3 m/s = 6 m/s.", "Pipe cross-sectional area (convert r₁ = 8 mm = 8 × 10⁻³ m): A₁ = π (8 × 10⁻³)² = 2.0106 × 10⁻⁴ m².", "Total volume flow rate in the pipe: Q_total = A₁ v₁_new = 2.0106 × 10⁻⁴ × 6 = 1.2064 × 10⁻³ m³/s.", "Flow rate through ONE opening (divide equally among N = 20 openings): Q_one = Q_total / 20 = (1.2064 × 10⁻³) / 20 = 6.03 × 10⁻⁵ m³/s ≈ 6 × 10⁻⁵ m³/s."], "optionNotes": ["Wrong — Almost 10× too large; forgetting to divide by 20 or misplacing the exponent.", "Wrong — Too small by a factor of 20 (happens if you divide by 20 twice or forget to double v₁).", "Wrong — Does not match π(8×10⁻³)² × 6 / 20 = 6.03 × 10⁻⁵ m³/s.", "Correct — Q_one = [π (8×10⁻³)² × 6] / 20 = 6.03 × 10⁻⁵ m³/s ≈ 6 × 10⁻⁵ m³/s.", "Wrong — ~1.2 × 10⁻³ m³/s is the TOTAL flow rate through all 20 openings combined, not through one opening!"]}, {"id": 12, "topic": "Foundations & Continuity", "text": "The water supply of a building is fed through a main pipe (6 cm) in diameter. A (2 cm) diameter faucet tap, located (2 m) above the main pipe, is observed to fill a (25-liter) container in (30 s). What is the speed, in m/s, at which the water leaves the faucet? (Consider the output pressure to be the atmospheric pressure.)", "options": ["9 × 10⁻³", "0.612", "2 × 10⁻⁴", "2.65", "14.7"], "answer": 3, "hint": "Convert 25 liters to m³ (1 L = 10⁻³ m³), find Q = V/t, then divide by the faucet area A₂ = π r₂² (r₂ = 1 cm = 0.01 m).", "steps": ["Convert container volume to m³: V = 25 L = 25 × 10⁻³ m³ = 0.025 m³.", "Calculate volume flow rate: Q = V / t = 0.025 / 30 = 8.333 × 10⁻⁴ m³/s.", "Find faucet area using r₂ = D₂/2 = 2 cm / 2 = 1 cm = 0.01 m: A₂ = π r₂² = π (0.01)² = 3.1416 × 10⁻⁴ m².", "Compute exit speed at the faucet: v₂ = Q / A₂ = (8.333 × 10⁻⁴) / (3.1416 × 10⁻⁴) = 2.653 m/s ≈ 2.65 m/s."], "optionNotes": ["Wrong — Way too small; results from using wrong unit conversions for liters or cm².", "Wrong — Does not match Q / A₂; close to using the diameter instead of radius (2.65 / 4 = 0.66).", "Wrong — Off by ~10⁴; forgetting to convert cm² to m².", "Correct — Q = 0.025/30 = 8.333×10⁻⁴ m³/s divided by A₂ = π(0.01)² = 3.142×10⁻⁴ m² gives 2.65 m/s.", "Wrong — Too large; happens if you confuse time/volume or use wrong radius."]}, {"id": 13, "topic": "Bernoulli & Pipes", "givenFrom": "From Q12: Main pipe D₁ = 6 cm, faucet D₂ = 2 cm, faucet is 2 m above main pipe (h₂ - h₁ = 2 m), v₂ = 2.653 m/s, P₂ = P_atm, ρ = 1000 kg/m³.", "sheetNote": "Sheet Note: The sheet answer key (123.1 kPa) uses P_atm = 100 kPa (10⁵ Pa). With standard P_atm = 101.3 kPa, the exact result is 124.4 kPa — Option (C) is the intended answer.", "text": "In the previous problem, what is the pressure, in kPa, in the (6 cm) main pipe?", "options": ["1.23 × 10⁻³", "3.14 × 10⁻⁴", "123.1", "32.11", "7.218"], "answer": 2, "hint": "First find v₁ in the 6 cm pipe using v₁ = v₂(D₂/D₁)², then apply Bernoulli's equation P₁ = P₂ + ρg(h₂ - h₁) + ½ρ(v₂² - v₁²).", "steps": ["Find speed v₁ in the main pipe via Continuity: v₁ = v₂ (D₂ / D₁)² = 2.653 × (2 / 6)² = 2.653 / 9 = 0.2947 m/s.", "Write Bernoulli between main pipe (1, h₁ = 0) and faucet (2, h₂ = 2 m): P₁ = P₂ + ρg(h₂ - h₁) + ½ρ(v₂² - v₁²).", "Calculate gravitational term: ρg(h₂ - h₁) = 1000 × 9.8 × 2 = 19,600 Pa = 19.6 kPa.", "Calculate kinetic term: ½ρ(v₂² - v₁²) = 500 × (2.6526² - 0.2947²) = 500 × (7.036 - 0.087) = 3,475 Pa = 3.475 kPa.", "Add P₂ = P_atm: using the sheet's P_atm = 100 kPa (10⁵ Pa) gives P₁ = 100 + 19.6 + 3.475 = 123.08 kPa ≈ 123.1 kPa. (With P_atm = 101.3 kPa, P₁ = 124.4 kPa; Option C is clearly the intended answer.)"], "optionNotes": ["Wrong — 1.23 × 10⁻³ is off by 10⁵ (confusing Pa, kPa, and scientific notation).", "Wrong — 3.14 × 10⁻⁴ m² is actually the cross-sectional area A₂ of the faucet, not a pressure!", "Correct — P₁ = 100 kPa + 19.6 kPa + 3.48 kPa = 123.1 kPa (sheet uses P_atm = 10⁵ Pa).", "Wrong — Far below atmospheric pressure; the main pipe is LOWER and SLOWER than the open faucet, so P₁ must exceed P_atm (> 100 kPa).", "Wrong — Too small (below atmospheric pressure); you cannot have 7.2 kPa absolute pressure in a pipe pushing water 2 m upward into atmospheric air."]}, {"id": 17, "topic": "Venturi Meter", "text": "Venturi meters are used for measuring which property of an ideal fluid?", "options": ["density", "pressure at wider sections of flow", "velocity at constricted pipes", "volume flow rate", "both C & D"], "answer": 4, "hint": "Remember what we directly solve for using a Venturi meter (v₁ or v₂) and what immediately follows from Q = A·v.", "steps": ["A Venturi meter creates a measurable pressure drop (P₁ - P₂) across a horizontal pipe constriction.", "Using Bernoulli's equation + Continuity, it directly determines the flow velocity in the pipe/constriction (v₁ and v₂).", "Multiplying velocity by cross-sectional area immediately gives the volume flow rate Q = A₁v₁ = A₂v₂.", "Therefore, it measures BOTH velocity at constricted pipes (C) and volume flow rate (D)."], "optionNotes": ["Wrong — Density ρ must already be KNOWN to use the Venturi formula; the meter does not measure density.", "Wrong — A Venturi meter measures the pressure DIFFERENCE (P₁ - P₂), not the absolute pressure at the wide section.", "Wrong — Partially true, but incomplete because it also measures volume flow rate Q.", "Wrong — Partially true, but incomplete because it also measures velocity in constricted pipes.", "Correct — Venturi meters measure both flow velocity (C) and volume flow rate Q (D)."]}, {"id": 18, "topic": "Venturi Meter", "text": "A Venturi meter is used to measure the volume flow rate of water. The diameter of its wider cross-section is (D₁) and the diameter of its narrow cross-section is (D₂). If the density of mercury is (ρ_H), the density of water is (ρ) and the difference in height of the mercury manometer used is (h), the square of velocity of water in the wider cross-section is", "options": ["2(P₁ - P₂) / [ρ(D₁/D₂)⁴ - ρ]", "2(P₁ - P₂) / [ρ(A₂/A₁)² - ρ]", "2(P₁ - P₂) / [ρ_H(A₁/A₂)² - ρ_H]", "0.5(P₁ - P₂) / [ρ(D₂/D₁)⁴ - ρ]", "2(P₁ - P₂) / [ρ_H(D₁/D₂)⁴ - ρ_H]"], "answer": 0, "hint": "Start from v₁² [(A₁/A₂)² - 1] = 2(P₁ - P₂)/ρ, substitute A₁/A₂ = (D₁/D₂)², and distribute ρ into the denominator!", "steps": ["From horizontal Bernoulli: P₁ - P₂ = ½ ρ (v₂² - v₁²) → v₂² - v₁² = 2(P₁ - P₂) / ρ.", "From Continuity: v₂ = v₁ (A₁ / A₂) = v₁ (D₁ / D₂)², so v₂² = v₁² (D₁ / D₂)⁴.", "Substitute v₂² into Bernoulli: v₁² [ (D₁/D₂)⁴ - 1 ] = 2(P₁ - P₂) / ρ.", "Solve for v₁² and distribute ρ into the bracket in the denominator: v₁² = 2(P₁ - P₂) / [ ρ(D₁/D₂)⁴ - ρ ].", "Note: ρ is the density of the FLOWING fluid (water), NOT mercury ρ_H! (Mercury density ρ_H only enters when you expand P₁ - P₂ = (ρ_H - ρ)gh.)"], "optionNotes": ["Correct — Distributing ρ into ρ[(D₁/D₂)⁴ - 1] gives 2(P₁ - P₂) / [ρ(D₁/D₂)⁴ - ρ], using water density ρ.", "Wrong — Uses (A₂/A₁)² instead of (A₁/A₂)², which makes the denominator negative since A₂ < A₁!", "Wrong — Uses mercury density ρ_H instead of the flowing fluid's density ρ in Bernoulli's kinetic energy term.", "Wrong — Has 0.5 instead of 2 in the numerator AND inverted diameter ratio (D₂/D₁)⁴.", "Wrong — Uses mercury density ρ_H instead of water density ρ in the denominator."]}, {"id": 19, "topic": "Venturi Meter", "givenFrom": "From Q18: Venturi meter with mercury U-tube manometer.", "text": "In the previous problem, if (D₁ = 15 cm), (D₂ = 2 cm), (ρ = 10³ kg/m³), (ρ_H = 1.36 × 10⁴ kg/m³) and (h = 3 cm), the volume flow rate of water, in m³/s, in the narrow section is", "options": ["8.56 × 10⁻⁴", "1.11 × 10⁻⁴", "3.39 × 10⁻³", "6.95 × 10⁻⁴", "2.49 × 10⁻³"], "answer": 0, "hint": "Find P₁ - P₂ = (ρ_H - ρ)gh, plug into the Venturi formula for v₁ (with (D₁/D₂)⁴ = (15/2)⁴), then Q = A₁ v₁ (same in both sections!).", "steps": ["Compute pressure difference from mercury U-tube: P₁ - P₂ = (ρ_H - ρ) g h = (13600 - 1000) × 9.8 × 0.03 = 12600 × 0.294 = 3704.4 Pa.", "Compute diameter ratio to the 4th power: (D₁ / D₂)⁴ = (15 / 2)⁴ = (7.5)⁴ = 3164.0625.", "Solve for wide-section velocity v₁: v₁ = √[ 2 × 3704.4 / (1000 × (3164.0625 - 1)) ] = √[ 7408.8 / 3,163,062.5 ] = √(0.0023423) = 0.04840 m/s.", "Compute wide-section area: A₁ = π (D₁/2)² = π (0.075)² = 0.017671 m².", "Volume flow rate (identical in wide and narrow sections!): Q = A₁ v₁ = 0.017671 × 0.04840 = 8.55 × 10⁻⁴ m³/s ≈ 8.56 × 10⁻⁴ m³/s."], "optionNotes": ["Correct — Exact Venturi calculation gives Q = 8.55 × 10⁻⁴ m³/s (matches 8.56 × 10⁻⁴ m³/s with intermediate rounding).", "Wrong — Too small; typically from using D₁/D₂ squared instead of to the 4th power, or an area radius/diameter mix-up.", "Wrong — ~4× too large; classic trap of plugging diameter (D = 0.15 m) into π r² instead of radius (r = 0.075 m)!", "Wrong — Does not match Q = A₁ v₁.", "Wrong — Too large by ~3×; happens from forgetting to subtract ρ from ρ_H or miscomputing (7.5)⁴."]}, {"id": 20, "topic": "Venturi Meter", "givenFrom": "From Q19: Same water flow (ρ = 1000 kg/m³), mercury U-tube (ρ_H = 13600 kg/m³) had height difference h_Hg = 3 cm.", "text": "In the previous problem, if the mercury-manometer is replaced by another manometer consisting of two vertical tubes that are open to air, the new difference in the height of water levels, in cm, is", "options": ["50", "63", "37.8", "88.2", "75.6"], "answer": 2, "hint": "The flow didn't change, so ΔP is identical! Equate ρ g h_open = (ρ_H - ρ) g h_Hg → h_open = 12.6 × h_Hg.", "steps": ["Because the water flow is unchanged, the pressure difference ΔP = P₁ - P₂ between the two sections is identical.", "For open-to-air tubes: ΔP = ρ g h_open. For mercury U-tube: ΔP = (ρ_H - ρ) g h_Hg.", "Equate them and cancel g: ρ h_open = (ρ_H - ρ) h_Hg → h_open = [(ρ_H - ρ) / ρ] · h_Hg.", "Substitute ρ_H = 13600, ρ = 1000, h_Hg = 3 cm: h_open = [(13600 - 1000) / 1000] × 3 = 12.6 × 3 = 37.8 cm."], "optionNotes": ["Wrong — Does not match 12.6 × 3 cm.", "Wrong — 63 cm corresponds to h_Hg = 5 cm, not 3 cm.", "Correct — h_open = 12.6 × 3 cm = 37.8 cm.", "Wrong — 88.2 cm corresponds to h_Hg = 7 cm (12.6 × 7).", "Wrong — 75.6 cm is double the answer (corresponds to h_Hg = 6 cm)."]}, {"id": 21, "topic": "Bernoulli & Pipes", "text": "Water (ρ = 10³ kg/m³) flows through an inclined constricted tube whose narrower section is higher than its wider one by (4 m). The diameter of the wide section is (8.5 cm), the diameter of the narrow section is (3.5 cm), the pressure of water at the wide section is (2 × 10⁵ Pa) and the speed at the narrow section is (9 m/s). The pressure, in kPa, at the narrow section is", "options": ["121.5", "42.2", "411.8", "104", "620.5"], "answer": 0, "hint": "Find v₁ = v₂(D₂/D₁)², then apply full inclined Bernoulli: P₂ = P₁ - ρg(h₂ - h₁) + ½ρ(v₁² - v₂²).", "steps": ["Label wide section as (1) at h₁ = 0 and narrow section as (2) at h₂ = 4 m.", "Find speed v₁ at the wide section via Continuity: v₁ = v₂ (D₂ / D₁)² = 9 × (3.5 / 8.5)² = 9 × (0.41176)² = 9 × 0.16955 = 1.526 m/s.", "Apply Bernoulli's equation: P₂ = P₁ - ρg(h₂ - h₁) + ½ρ(v₁² - v₂²).", "Compute potential term: ρg(h₂ - h₁) = 1000 × 9.8 × 4 = 39,200 Pa = 39.2 kPa.", "Compute kinetic term: ½ρ(v₁² - v₂²) = 500 × (1.526² - 9²) = 500 × (2.329 - 81) = -39,336 Pa = -39.34 kPa.", "Combine: P₂ = 200 kPa - 39.2 kPa - 39.34 kPa = 121.46 kPa ≈ 121.5 kPa."], "optionNotes": ["Correct — P₂ = 200 - 39.2 - 39.34 = 121.5 kPa (pressure drops due to BOTH climbing 4 m AND accelerating to 9 m/s).", "Wrong — Too low; happens if you double-subtract the kinetic or potential terms.", "Wrong — Too high; happens if you ADD instead of subtract the potential/kinetic terms (P₂ must be LESS than 200 kPa!).", "Wrong — Off by ~17 kPa; happens from using D₂/D₁ without squaring it when finding v₁.", "Wrong — Completely inverted sign error; pressure cannot increase above 200 kPa when moving upward into a narrower pipe."]}, {"id": 22, "topic": "Bernoulli & Pipes", "givenFrom": "From Q21: Water (ρ = 1000 kg/m³), wide-section speed v₁ = 1.526 m/s.", "text": "In the previous problem, the kinetic energy per unit volume, in kPa, at the wide section is", "options": ["20.3", "0.24", "1.16", "40.5", "3.92"], "answer": 2, "hint": "Kinetic energy per unit volume is ½ ρ v₁² (in Pa = J/m³). Divide by 1000 to convert to kPa!", "steps": ["Recall that 1 J/m³ = 1 N·m/m³ = 1 N/m² = 1 Pa, so KE/V = ½ ρ v₁² is directly in Pa.", "From Q21, wide-section speed is v₁ = 9 × (3.5 / 8.5)² = 1.526 m/s.", "Calculate KE/V = ½ × 1000 × (1.526)² = 500 × 2.3286 = 1164.3 Pa.", "Convert to kPa: 1164.3 / 1000 = 1.164 kPa ≈ 1.16 kPa."], "optionNotes": ["Wrong — 20.3 kPa is ½ × 40.5 (half of the narrow-section KE/V).", "Wrong — Does not match ½ ρ v₁².", "Correct — ½ × 1000 × (1.526)² = 1164 Pa = 1.16 kPa.", "Wrong — 40.5 kPa is ½ × 1000 × 9² = 40,500 Pa, which is the KE/V at the NARROW section (v₂ = 9 m/s), not the wide section!", "Wrong — 3.92 is 0.1 × ρgh (potential energy distractor)."]}, {"id": 23, "topic": "Bernoulli & Pipes", "givenFrom": "From Q21: Narrow section (exit) is 4 m higher than wide section (inlet), so Δh = h₂ - h₁ = +4 m.", "text": "In the previous problem, the change in the potential energy per unit mass, in J/kg, during the flow is", "options": ["39.2", "4.05", "1.16", "0.24", "20.6"], "answer": 0, "hint": "Watch the units! Per unit MASS (J/kg) divides out ρ, so ΔPE/m = g(h₂ - h₁).", "steps": ["Potential energy per unit mass is PE/m = (m g h) / m = g h (in J/kg). Notice ρ is NOT multiplied here!", "Change during flow (final minus initial): Δ(PE/m) = g (h₂ - h₁).", "Substitute g = 9.8 m/s² and h₂ - h₁ = +4 m: Δ(PE/m) = 9.8 × 4 = 39.2 J/kg."], "optionNotes": ["Correct — g Δh = 9.8 × 4 = 39.2 J/kg.", "Wrong — 4.05 is 0.1 × ½ v₂² (kinetic energy distractor).", "Wrong — 1.16 kPa was the wide-section KE/V from Q22, not ΔPE/m.", "Wrong — Unrelated value.", "Wrong — Does not match 9.8 × 4 = 39.2 J/kg."]}, {"id": 24, "topic": "Venturi Meter", "text": "Consider a Venturi tube used as a fluid flow meter. If the difference in pressure between the two sections of the meter is (21 kPa), the radius of the outlet tube is (1 cm), the radius of the inlet tube is (2 cm) and the flowing fluid is gasoline (ρ = 700 kg/m³), find the fluid flow rate in cm³/s.", "options": ["0.86 × 10³", "2.51 × 10³", "0.41", "3.27 × 10⁻⁵", "7.84 × 10⁻⁴"], "answer": 1, "hint": "Use the Venturi speed formula with ΔP = 21,000 Pa, ρ = 700 kg/m³, and (r₁/r₂)⁴ = (2/1)⁴ = 16. Convert Q from m³/s to cm³/s (× 10⁶)!", "steps": ["Convert pressure difference to Pa: ΔP = 21 kPa = 21,000 Pa. Radii: r₁ = 2 cm = 0.02 m, r₂ = 1 cm = 0.01 m.", "Compute radius ratio to the 4th power: (r₁ / r₂)⁴ = (2 / 1)⁴ = 16.", "Find inlet velocity v₁: v₁ = √[ 2 ΔP / (ρ ((r₁/r₂)⁴ - 1)) ] = √[ (2 × 21000) / (700 × (16 - 1)) ] = √[ 42000 / 10500 ] = √4 = 2.00 m/s.", "Compute inlet area in cm² (since we want cm³/s, keep cm and convert v₁ = 200 cm/s): A₁ = π (2 cm)² = 4π cm² = 12.566 cm².", "Calculate flow rate: Q = A₁ v₁ = 12.566 cm² × 200 cm/s = 2513.3 cm³/s ≈ 2.51 × 10³ cm³/s."], "optionNotes": ["Wrong — Too small by ~3×; happens if you use (r₁/r₂)² = 4 instead of (r₁/r₂)⁴ = 16 or mix up areas.", "Correct — Clean exact speed v₁ = 2 m/s = 200 cm/s gives Q = π(2)² × 200 = 2.51 × 10³ cm³/s.", "Wrong — Way too small; forgetting unit conversion to cm³/s.", "Wrong — In m³/s it would be 2.51 × 10⁻³, not 3.27 × 10⁻⁵.", "Wrong — Does not match Q = 2.51 × 10³ cm³/s."]}, {"id": 25, "topic": "Bernoulli & Pipes", "text": "An ideal fluid (ρ = 910 kg/m³) flows in an inclined pipe with the rate needed to fill (150) cans per minute. Each can has a (690-cm³) volume. The elevated inlet pressure and diameter are (122 kPa) and (6 cm) while the respective values at the exit are (111 kPa) and (1.65 cm). The change in the kinetic energy per unit volume, in J/m³, is", "options": ["2.94 × 10⁴", "4.44 × 10⁴", "951.23", "1.58 × 10⁴", "3.23 × 10³"], "answer": 0, "hint": "Find Q = (150 × 690×10⁻⁶ m³) / 60 s, compute v₁ = Q/A₁ and v₂ = Q/A₂, then Δ(KE/V) = ½ρ(v₂² - v₁²).", "steps": ["Calculate volume flow rate Q in m³/s: 150 cans/min × 690 × 10⁻⁶ m³/can ÷ 60 s/min = 0.1035 / 60 = 1.725 × 10⁻³ m³/s.", "Find inlet area (r₁ = 3 cm = 0.03 m): A₁ = π (0.03)² = 2.8274 × 10⁻³ m² → v₁ = Q / A₁ = 1.725×10⁻³ / 2.8274×10⁻³ = 0.6101 m/s.", "Find exit area (r₂ = 0.825 cm = 8.25 × 10⁻³ m): A₂ = π (8.25 × 10⁻³)² = 2.1382 × 10⁻⁴ m² → v₂ = Q / A₂ = 1.725×10⁻³ / 2.1382×10⁻⁴ = 8.0674 m/s.", "Compute change in kinetic energy per unit volume: Δ(KE/V) = ½ ρ (v₂² - v₁²) = ½ × 910 × (8.0674² - 0.6101²) = 455 × (65.083 - 0.372) = 455 × 64.711 = 29,443 J/m³ ≈ 2.94 × 10⁴ J/m³."], "optionNotes": ["Correct — ½ × 910 × (8.067² - 0.610²) = 2.94 × 10⁴ J/m³.", "Wrong — Overestimated by 1.5×; arithmetic or radius mistake.", "Wrong — Far too small; happens if you forget to square v₂ or omit ½ρ.", "Wrong — About half of the real value (e.g., forgetting the factor of 2 or using wrong area).", "Wrong — Off by ~10×; unit conversion mistake on cm³ → m³."]}, {"id": 26, "topic": "Bernoulli & Pipes", "givenFrom": "From Q25: ρ = 910 kg/m³, elevated inlet P₁ = 122 kPa, lower exit P₂ = 111 kPa, Δ(KE/V) = ½ρ(v₂² - v₁²) = 29,443 J/m³.", "text": "In the previous problem, the height difference between the inlet and the exit, in m, is", "options": ["0.92", "2.07", "2.82", "1.22", "0.95"], "answer": 1, "hint": "Rearrange Bernoulli: ρg(h₁ - h₂) = (P₂ - P₁) + Δ(KE/V). Divide by ρg = 910 × 9.8!", "steps": ["Write Bernoulli's equation between elevated inlet (1) and lower exit (2): P₁ + ρgh₁ + ½ρv₁² = P₂ + ρgh₂ + ½ρv₂².", "Solve for ρg(h₁ - h₂): ρg(h₁ - h₂) = (P₂ - P₁) + ½ρ(v₂² - v₁²).", "Substitute P₂ - P₁ = 111,000 - 122,000 = -11,000 Pa and Δ(KE/V) = +29,443 Pa:", "ρg(h₁ - h₂) = -11,000 + 29,443 = +18,443 Pa.", "Divide by ρg = 910 × 9.8 = 8918 N/m³: h₁ - h₂ = 18,443 / 8918 = 2.068 m ≈ 2.07 m."], "optionNotes": ["Wrong — Too small; does not match 18,443 / 8918.", "Correct — h₁ - h₂ = (-11,000 + 29,443) / (910 × 9.8) = 2.07 m.", "Wrong — Does not match; close to forgetting the pressure term or using wrong ρ.", "Wrong — 1.23 m is 11,000 / 8918 (ignoring kinetic energy completely!).", "Wrong — Does not match 2.07 m."]}, {"id": 27, "topic": "Bernoulli & Pipes", "text": "Water (ρ = 10³ kg/m³) flows in a pipe with a flow rate that would fill (120) bottles per minute; each bottle has a volume of (600 cm³). At the pipe exit, the pressure is (152 kPa) and the cross-sectional area is (2 cm²). At the pipe inlet, which is located (1.35 m above) the exit, the cross-sectional area is (8 cm²). The mass flow rate, in kg/s, of the water is", "options": ["10⁻³", "0.048", "4.75", "1.20", "10.2"], "answer": 3, "hint": "Find volume flow rate Q = (120 × 600 cm³) / 60 s in m³/s, then multiply by water density ρ = 1000 kg/m³!", "steps": ["Convert one bottle's volume to m³: 600 cm³ = 600 × 10⁻⁶ m³ = 6 × 10⁻⁴ m³.", "Calculate volume flow rate Q: 120 bottles / 60 s = 2 bottles/s → Q = 2 × 6 × 10⁻⁴ m³/s = 1.2 × 10⁻³ m³/s.", "Multiply by density ρ = 1000 kg/m³ to get mass flow rate: ṁ = ρ Q = 1000 × 1.2 × 10⁻³ = 1.20 kg/s."], "optionNotes": ["Wrong — Too small by 1200×; forgetting to multiply by ρ or number of bottles.", "Wrong — Does not match ρ Q.", "Wrong — Does not match ρ Q.", "Correct — Q = 1.2 × 10⁻³ m³/s, so ṁ = 1000 × 1.2 × 10⁻³ = 1.20 kg/s.", "Wrong — Too large by ~8.5×."]}, {"id": 28, "topic": "Bernoulli & Pipes", "givenFrom": "From Q27: Q = 1.2 × 10⁻³ m³/s, pipe exit area A₂ = 2 cm² = 2 × 10⁻⁴ m², inlet area A₁ = 8 cm².", "text": "In the previous problem, the exit speed, in m/s, is", "options": ["3.4", "0.27", "1.5", "2.9", "6.0"], "answer": 4, "hint": "Use v₂ = Q / A₂ with A₂ = 2 × 10⁻⁴ m²!", "steps": ["From Q27, volume flow rate is Q = 1.2 × 10⁻³ m³/s.", "Convert exit area to m²: A₂ = 2 cm² = 2 × 10⁻⁴ m².", "Solve for exit speed: v₂ = Q / A₂ = (1.2 × 10⁻³) / (2 × 10⁻⁴) = 6.0 m/s."], "optionNotes": ["Wrong — Does not match Q / A₂.", "Wrong — Way too small; unit conversion mistake.", "Wrong — 1.5 m/s is the INLET speed v₁ = Q / A₁ = (1.2×10⁻³)/(8×10⁻⁴), NOT the exit speed!", "Wrong — Does not match Q / A₂.", "Correct — v₂ = (1.2 × 10⁻³) / (2 × 10⁻⁴) = 6.0 m/s."]}, {"id": 29, "topic": "Bernoulli & Pipes", "givenFrom": "From Q27–Q28: Water ρ = 1000 kg/m³, exit P₂ = 152 kPa, v₂ = 6.0 m/s, inlet v₁ = 1.5 m/s, inlet is 1.35 m ABOVE exit (h₁ - h₂ = +1.35 m).", "text": "In the previous problem, the inlet pressure, in MPa, is", "options": ["0.156", "0.120", "6.87", "21.6", "0.39"], "answer": 0, "hint": "Use Bernoulli: P₁ = P₂ - ρg(h₁ - h₂) + ½ρ(v₂² - v₁²). Watch the sign of h₁ - h₂ and convert final Pa to MPa (÷ 10⁶)!", "steps": ["Find inlet speed v₁ = Q / A₁ = (1.2 × 10⁻³) / (8 × 10⁻⁴) = 1.5 m/s (or v₂ × 2/8 = 1.5 m/s).", "Write Bernoulli with exit at h₂ = 0 and inlet at h₁ = 1.35 m: P₁ + ρg(1.35) + ½ρ(1.5)² = P₂ + 0 + ½ρ(6.0)².", "Rearrange for P₁: P₁ = P₂ - ρg(1.35) + ½ρ(6.0² - 1.5²).", "Compute each term: P₂ = 152,000 Pa; ρg(1.35) = 1000 × 9.8 × 1.35 = 13,230 Pa; ½ρ(36 - 2.25) = 500 × 33.75 = 16,875 Pa.", "Combine: P₁ = 152,000 - 13,230 + 16,875 = 155,645 Pa.", "Convert Pa to MPa (divide by 10⁶): P₁ = 155,645 / 10⁶ = 0.1556 MPa ≈ 0.156 MPa."], "optionNotes": ["Correct — P₁ = 152,000 - 13,230 + 16,875 = 155,645 Pa = 0.156 MPa.", "Wrong — 0.120 MPa happens if you subtract the kinetic term instead of adding it (152 - 13.2 - 16.9 = 121.9 kPa).", "Wrong — Way too large (6.87 MPa ≈ 68 atm!).", "Wrong — Way too large; unit conversion error.", "Wrong — Overestimated by >2×."]}, {"id": 30, "topic": "Bernoulli & Pipes", "givenFrom": "From Q27: Water ρ = 1000 kg/m³; inlet is 1.35 m ABOVE exit, so as water flows from inlet (1) to exit (2), Δh = h₂ - h₁ = -1.35 m.", "text": "In the previous problem, the change in the potential energy per unit volume during the flow, in kJ/m³, is", "options": ["4.06", "0.07", "20.78", "18.37", "-13.23"], "answer": 4, "hint": "Change is ALWAYS Final minus Initial! Since the exit is BELOW the inlet, h₂ - h₁ is NEGATIVE.", "steps": ["Potential energy per unit volume is PE/V = ρ g h (in J/m³).", "During the flow from inlet (1) to exit (2), the change is Final minus Initial: Δ(PE/V) = ρ g (h₂ - h₁).", "Because the inlet is 1.35 m ABOVE the exit, h₂ - h₁ = -1.35 m.", "Compute: Δ(PE/V) = 1000 × 9.8 × (-1.35) = -13,230 J/m³ = -13.23 kJ/m³."], "optionNotes": ["Wrong — Does not match ρg Δh.", "Wrong — Does not match ρg Δh.", "Wrong — Does not match ρg Δh.", "Wrong — Does not match ρg Δh.", "Correct — Water drops 1.35 m as it flows to the exit, so Δ(PE/V) = 1000 × 9.8 × (-1.35) = -13.23 kJ/m³."]}, {"id": 31, "topic": "Venturi Meter", "svg": "q31", "text": "The Venturi tube shown in the figure is used to measure the flow rate of water. The cross-sectional areas of the pipe and the constricted section are (5 cm²) and (1 cm²), respectively. If the height of mercury (ρ = 13600 kg/m³) in the manometer is (h = 10 cm), calculate the flow rate of water, in m³/s.", "options": ["8.87 × 10⁻⁴", "18.7 × 10⁻⁴", "5.07 × 10⁻⁴", "3.67 × 10⁻⁴", "53.7 × 10⁻⁴"], "answer": 2, "hint": "Find ΔP = (ρ_Hg - ρ_w) g h, compute v₁ using (A₁/A₂)² = (5/1)² = 25, then Q = A₁ v₁ (with A₁ = 5 × 10⁻⁴ m²).", "steps": ["Calculate pressure difference from mercury U-tube (h = 0.10 m): ΔP = (13600 - 1000) × 9.8 × 0.10 = 12,600 × 0.98 = 12,348 Pa.", "Use Venturi velocity formula with A₁/A₂ = 5/1 = 5 → (A₁/A₂)² = 25:", "v₁ = √[ 2 ΔP / (ρ_w ((A₁/A₂)² - 1)) ] = √[ (2 × 12348) / (1000 × 24) ] = √[ 24696 / 24000 ] = √1.029 = 1.0144 m/s.", "Calculate volume flow rate (A₁ = 5 cm² = 5 × 10⁻⁴ m²): Q = A₁ v₁ = 5 × 10⁻⁴ × 1.0144 = 5.072 × 10⁻⁴ m³/s ≈ 5.07 × 10⁻⁴ m³/s."], "optionNotes": ["Wrong — Too high; happens if you forget to square A₁/A₂ (using 5 - 1 = 4 instead of 25 - 1 = 24).", "Wrong — Too large by ~3.7×.", "Correct — v₁ = 1.0144 m/s × 5×10⁻⁴ m² = 5.07 × 10⁻⁴ m³/s.", "Wrong — Too small; arithmetic error.", "Wrong — Off by ~10× (forgot to convert cm to m in h or A₁)."]}, {"id": 32, "topic": "Venturi Meter", "text": "Water flows through a horizontal constricted pipe from a (4 cm²) cross-sectional area to a (1 cm²) one. The pipe is fitted with a Venturi meter (ρ = 1.36 × 10⁴ kg/m³) and the speed of water in the wider section is (1.5 m/s). The speed at the constricted section, in m/s, is", "options": ["7.6", "9", "4.5", "6", "10"], "answer": 3, "hint": "Simple Continuity! A₁ v₁ = A₂ v₂ (you don't need mercury density for this part).", "steps": ["Apply Continuity Equation: A₁ v₁ = A₂ v₂.", "Solve for constricted speed v₂: v₂ = v₁ (A₁ / A₂) = 1.5 × (4 / 1) = 6.0 m/s."], "optionNotes": ["Wrong — Does not match 1.5 × 4.", "Wrong — 9 m/s would require A₁/A₂ = 6, not 4.", "Wrong — 4.5 m/s is 1.5 × 3 (subtracting 1 from the ratio by mistake).", "Correct — v₂ = 1.5 × (4 / 1) = 6 m/s.", "Wrong — Does not match 1.5 × 4."]}, {"id": 33, "topic": "Venturi Meter", "givenFrom": "From Q32: Water (ρ = 1000 kg/m³), v₁ = 1.5 m/s, v₂ = 6 m/s, mercury manometer ρ_Hg = 13,600 kg/m³.", "text": "In the previous problem, height of mercury in the Venturi meter, in cm, is", "options": ["4.52", "3.46", "22.41", "37.96", "13.66"], "answer": 4, "hint": "Find ΔP = ½ ρ_w (v₂² - v₁²) first, then solve ΔP = (ρ_Hg - ρ_w) g h for h (and convert m → cm!).", "steps": ["From horizontal Bernoulli: ΔP = P₁ - P₂ = ½ ρ_w (v₂² - v₁²) = ½ × 1000 × (6² - 1.5²) = 500 × (36 - 2.25) = 500 × 33.75 = 16,875 Pa.", "Use mercury U-tube manometer relation: ΔP = (ρ_Hg - ρ_w) g h.", "Solve for h: h = ΔP / [(ρ_Hg - ρ_w) g] = 16,875 / [(13600 - 1000) × 9.8] = 16,875 / 123,480 = 0.13666 m.", "Convert to cm: h = 13.67 cm (matches 13.66 cm with g = 9.81 or slight rounding)."], "optionNotes": ["Wrong — Too small by ~3×.", "Wrong — Too small by ~4×.", "Wrong — Too high; arithmetic mistake.", "Wrong — Too high; happens if you forget the ½ in ½ρ(v₂² - v₁²).", "Correct — h = 16,875 / (12,600 × 9.8) = 0.1367 m ≈ 13.66 cm."]}, {"id": 34, "topic": "Venturi Meter", "givenFrom": "From Q32–Q33: Water ΔP = P₁ - P₂ = 16,875 Pa.", "sheetNote": "Sheet Unit Typo: The sheet prints 'in kJ', which is a typo for 'kJ/m³' (= kPa) since it asks for work done per unit volume.", "text": "In the previous problem, the work done per unit volume, in kJ [kJ/m³], is", "options": ["16.88", "21.4", "3.03", "46.88", "2.04"], "answer": 0, "hint": "Recall from the Bernoulli derivation: dW_net = (P₁ - P₂) dV, so Work done per unit volume = P₁ - P₂!", "steps": ["In the Work-Energy derivation of Bernoulli's equation, net pressure work on a fluid element of volume dV is dW_net = (P₁ - P₂) dV.", "Therefore, Work done per unit volume is simply W / V = P₁ - P₂ = ΔP (in J/m³ = Pa).", "From Q33, ΔP = ½ × 1000 × (6² - 1.5²) = 16,875 J/m³.", "Convert to kJ/m³ (kPa): 16,875 / 1000 = 16.875 ≈ 16.88 kJ/m³."], "optionNotes": ["Correct — Work per unit volume equals ΔP = 16,875 J/m³ = 16.88 kJ/m³.", "Wrong — Does not match ΔP.", "Wrong — Does not match ΔP.", "Wrong — Too large by ~30 kJ/m³.", "Wrong — Does not match ΔP."]}, {"id": 35, "topic": "Venturi Meter", "svg": "q35", "text": "A horizontal pipe, as shown in the figure (wide area A₁ = 40.0 cm², constriction area A₂ = 10.0 cm²), has oil (ρ = 850 kg/m³) flowing in it at a rate of (5 kg/s). A mercury (ρ = 13600 kg/m³) Venturi meter is attached to the pipe. The velocity at the constriction, in m/s, is greater than that in the wider section by", "options": ["4.41", "5.88", "1.47", "10", "6.73"], "answer": 0, "hint": "First convert mass flow rate ṁ = 5 kg/s to Q = ṁ / ρ, then find BOTH v₁ = Q/A₁ and v₂ = Q/A₂, and take the DIFFERENCE (v₂ - v₁)!", "steps": ["Read areas from the figure: A₁ = 40.0 cm² = 40 × 10⁻⁴ m² = 4.0 × 10⁻³ m², and A₂ = 10.0 cm² = 1.0 × 10⁻³ m².", "Convert mass flow rate to volume flow rate: Q = ṁ / ρ = 5 / 850 = 5.8824 × 10⁻³ m³/s.", "Calculate wide-section velocity: v₁ = Q / A₁ = (5.8824 × 10⁻³) / (4.0 × 10⁻³) = 1.4706 m/s.", "Calculate constriction velocity: v₂ = Q / A₂ = (5.8824 × 10⁻³) / (1.0 × 10⁻³) = 5.8824 m/s.", "Read the wording carefully ('greater than ... by'): Δv = v₂ - v₁ = 5.8824 - 1.4706 = 4.4118 m/s ≈ 4.41 m/s."], "optionNotes": ["Correct — v₂ - v₁ = 5.882 - 1.471 = 4.41 m/s.", "Wrong — TRAP! 5.88 m/s is v₂ itself, NOT how much greater v₂ is than v₁!", "Wrong — TRAP! 1.47 m/s is v₁ itself, NOT the difference v₂ - v₁!", "Wrong — Does not match v₂ - v₁.", "Wrong — Does not match v₂ - v₁."]}, {"id": 36, "topic": "Venturi Meter", "givenFrom": "From Q35: Oil ρ = 850 kg/m³, v₁ = 1.4706 m/s, v₂ = 5.8824 m/s.", "text": "In the previous problem, the pressure at the constriction, in kPa, is reduced by", "options": ["1.57", "3.72", "0.91", "23.70", "13.78"], "answer": 4, "hint": "Pressure reduction ΔP = P₁ - P₂ = ½ ρ_oil (v₂² - v₁²). Careful: use v₂² - v₁², NOT (v₂ - v₁)²!", "steps": ["Apply horizontal Bernoulli for oil (ρ = 850 kg/m³): ΔP = P₁ - P₂ = ½ ρ (v₂² - v₁²).", "Compute squares: v₂² = (5.8824)² = 34.602, v₁² = (1.4706)² = 2.163.", "Subtract: v₂² - v₁² = 34.602 - 2.163 = 32.439 m²/s².", "Multiply by ½ ρ: ΔP = ½ × 850 × 32.439 = 425 × 32.439 = 13,787 Pa = 13.79 kPa (matches 13.78 kPa using rounded 5.88 and 1.47)."], "optionNotes": ["Wrong — Way too small; arithmetic or factor error.", "Wrong — Too small; does not match ½ ρ (v₂² - v₁²).", "Wrong — Way too small; close to ½ ρ v₁² (0.92 kPa) alone!", "Wrong — Too large; happens if you forget ½ or use water density wrongly.", "Correct — ½ × 850 × (5.88² - 1.47²) = 13,776 Pa ≈ 13.78 kPa."]}, {"id": 37, "topic": "Venturi Meter", "givenFrom": "From Q35–Q36: Oil ρ = 850 kg/m³, mercury ρ_Hg = 13,600 kg/m³, ΔP = 13.78 kPa = 13,780 Pa.", "text": "In the previous problem, the height (h), in mm, is", "options": ["7", "50.3", "96.2", "110", "36.2"], "answer": 3, "hint": "Use ΔP = (ρ_Hg - ρ_oil) g h — make sure you subtract ρ_oil = 850 (NOT 1000!) and convert meters to mm (× 1000)!", "steps": ["Write mercury U-tube equation with OIL as the flowing fluid: ΔP = (ρ_Hg - ρ_oil) g h.", "Compute density difference: ρ_Hg - ρ_oil = 13,600 - 850 = 12,750 kg/m³.", "Solve for h in meters: h = 13,787 / (12,750 × 9.8) = 13,787 / 124,950 = 0.1103 m.", "Convert to mm: h = 0.1103 × 1000 = 110.3 mm ≈ 110 mm."], "optionNotes": ["Wrong — Too small by ~15×.", "Wrong — About half of the real height.", "Wrong — Too small; happens if you use ρ_Hg + ρ_oil instead of ρ_Hg - ρ_oil!", "Correct — h = 13,787 / [(13600 - 850) × 9.8] = 0.1103 m ≈ 110 mm.", "Wrong — Off by ~3×."]}, {"id": 38, "topic": "Venturi Meter", "text": "A constricted pipe with two respective diameters of (16 cm) and (8 cm) is fitted with two manometer tubes opened to air. The flowing water has a level difference of (9 cm) in the manometer tubes. The absolute pressure difference between the pipe sections, in Pa, is", "options": ["440", "1078", "1650", "0.95", "882"], "answer": 4, "hint": "Open-to-air manometer tubes! ΔP = ρ_w g h (with h = 0.09 m).", "steps": ["For two vertical open-to-air tubes containing the flowing liquid (water, ρ = 1000 kg/m³): P₁ - P₂ = ρ g h.", "Convert h = 9 cm = 0.09 m.", "Substitute: ΔP = 1000 × 9.8 × 0.09 = 882 Pa."], "optionNotes": ["Wrong — 441 Pa is HALF of 882 Pa (putting an extra ½ by mistake).", "Wrong — Corresponds to h = 11 cm instead of 9 cm.", "Wrong — Does not match ρ g h.", "Wrong — Way too small; forgetting ρ = 1000.", "Correct — ΔP = 1000 × 9.8 × 0.09 = 882 Pa."]}, {"id": 39, "topic": "Venturi Meter", "givenFrom": "From Q38: Water ρ = 1000 kg/m³, D₁ = 16 cm (r₁ = 0.08 m), D₂ = 8 cm, open-tube h = 9 cm (ΔP = 882 Pa).", "text": "In the previous problem, the mass flow rate in the wider section, in kg/s, is", "options": ["12.5", "13.9", "6.9", "67.4", "27.6"], "answer": 2, "hint": "Find v₁ using (D₁/D₂)⁴ = (16/8)⁴ = 16, then ṁ = ρ A₁ v₁!", "steps": ["Compute diameter ratio to the 4th power: (D₁ / D₂)⁴ = (16 / 8)⁴ = 2⁴ = 16.", "Find wide-section velocity: v₁ = √[ 2 ΔP / (ρ ((D₁/D₂)⁴ - 1)) ] = √[ (2 × 882) / (1000 × 15) ] = √[ 1764 / 15000 ] = √0.1176 = 0.3429 m/s.", "Compute wide-section area (r₁ = D₁/2 = 8 cm = 0.08 m): A₁ = π (0.08)² = 0.020106 m².", "Compute mass flow rate: ṁ = ρ A₁ v₁ = 1000 × 0.020106 × 0.3429 = 6.895 kg/s ≈ 6.9 kg/s."], "optionNotes": ["Wrong — Too large; happens if you use (D₁/D₂)² = 4 instead of (D₁/D₂)⁴ = 16!", "Wrong — Double the real answer (13.8 ≈ 2 × 6.9).", "Correct — ṁ = 1000 × π(0.08)² × 0.3429 = 6.9 kg/s.", "Wrong — Off by ~10×.", "Wrong — 27.6 kg/s is 4 × 6.9 kg/s — classic trap of plugging diameter (0.16 m) into π r² instead of radius (0.08 m)!"]}, {"id": 40, "topic": "Venturi Meter", "givenFrom": "From Q38: Water flow had open-tube level difference h_open = 9 cm.", "text": "In the previous problem, if the open tubes were replaced by a mercury (ρ = 1.36 × 10⁴ kg/m³) filled U-tube, the height difference would become", "options": ["13 mm", "12 cm", "0.07 m", "7.1 mm", "0.12 mm"], "answer": 3, "hint": "Use the conversion shortcut: h_Hg = h_open / 12.6! Convert cm to mm (× 10).", "steps": ["Same flow means same ΔP: ρ_w g h_open = (ρ_Hg - ρ_w) g h_Hg.", "Solve for h_Hg: h_Hg = h_open / [(ρ_Hg - ρ_w) / ρ_w] = h_open / 12.6.", "Substitute h_open = 9 cm: h_Hg = 9 / 12.6 = 0.714 cm.", "Convert cm to mm: 0.714 cm × 10 = 7.14 mm ≈ 7.1 mm."], "optionNotes": ["Wrong — Too large; mercury is 12.6× denser in effective weight, so 90 mm / 12.6 = 7.1 mm, not 13 mm.", "Wrong — 12 cm is LARGER than 9 cm of water! Mercury is much heavier, so h_Hg must be much smaller.", "Wrong — 0.07 m = 7 cm = 70 mm (off by 10× from 7.1 mm!).", "Correct — h_Hg = 9 cm / 12.6 = 0.714 cm = 7.1 mm.", "Wrong — Way too small."]}, {"id": 41, "topic": "Venturi Meter", "text": "A Venturi tube is used to measure the flow rate of water passing from a wider section with diameter (20 cm) to a constricted section of radius (6 cm). If the height of mercury (ρ = 13600 kg/m³) in the manometer is (8 cm), the speed of water in the wider section, in m/s, is", "options": ["1.715", "2.2", "4.46", "0.42", "3.3"], "answer": 0, "hint": "WATCH THE TRAP! Wide section gives DIAMETER (D₁ = 20 cm → r₁ = 10 cm), while constricted section gives RADIUS (r₂ = 6 cm)!", "steps": ["Catch the diameter-vs-radius trap immediately: D₁ = 20 cm → r₁ = 10 cm; constricted section gives radius r₂ = 6 cm directly!", "Compute pressure difference from mercury U-tube (h = 0.08 m): ΔP = (13600 - 1000) × 9.8 × 0.08 = 12,600 × 0.784 = 9878.4 Pa.", "Compute radius ratio to the 4th power: (r₁ / r₂)⁴ = (10 / 6)⁴ = (1.6667)⁴ = 7.7160.", "Solve for wide-section velocity: v₁ = √[ 2 × 9878.4 / (1000 × (7.7160 - 1)) ] = √[ 19756.8 / 6716.0 ] = √2.9417 = 1.715 m/s."], "optionNotes": ["Correct — Converting D₁ = 20 cm to r₁ = 10 cm gives (10/6)⁴ = 7.716 and v₁ = 1.715 m/s.", "Wrong — Does not match; close to an arithmetic slip.", "Wrong — 4.46 m/s is close to v₂ = v₁ (10/6)² = 4.76 m/s (constriction speed instead of wide speed).", "Wrong — TRAP! 0.42 m/s is what you get if you plug (20/6)⁴ instead of (10/6)⁴ (mixing diameter 20 cm with radius 6 cm)!", "Wrong — Does not match v₁."]}, {"id": 42, "topic": "Venturi Meter", "givenFrom": "From Q41: Water ρ = 1000 kg/m³, wide radius r₁ = 10 cm = 0.10 m, v₁ = 1.715 m/s.", "text": "In the previous problem, the mass flow rate at the constriction, in kg/s, is", "options": ["1.32", "13.2", "0.0132", "0.132", "53.88"], "answer": 4, "hint": "Mass flow rate is the SAME at the constriction and the wide section! Just compute ṁ = ρ A₁ v₁.", "steps": ["By Continuity, the mass flow rate at the constriction equals the mass flow rate in the wide section: ṁ₂ = ṁ₁ = ρ A₁ v₁.", "Compute wide-section area (r₁ = 0.10 m): A₁ = π (0.10)² = 0.031416 m².", "Multiply by ρ = 1000 kg/m³ and v₁ = 1.715 m/s: ṁ = 1000 × 0.031416 × 1.715 = 53.88 kg/s."], "optionNotes": ["Wrong — Comes from using the wrong v₁ = 0.42 m/s from the diameter/radius trap in Q41 (and a power-of-10 shift).", "Wrong — 13.2 kg/s is what you get if you used the trapped v₁ = 0.42 m/s × 1000 × 0.0314!", "Wrong — Off by 10⁻³ from the trapped value 13.2.", "Wrong — Off by 10⁻² from the trapped value 13.2.", "Correct — ṁ = 1000 × π(0.10)² × 1.715 = 53.88 kg/s."]}, {"id": 43, "topic": "Venturi Meter", "givenFrom": "From Q41: Water flow with mercury U-tube height difference h_Hg = 8 cm.", "text": "In the previous problem, if the mercury manometer is replaced by two open tubes, the water level difference, in cm, is", "options": ["70", "90", "80", "100.8", "60"], "answer": 3, "hint": "Use the open-tube vs mercury shortcut: h_open = 12.6 × h_Hg!", "steps": ["Since ΔP is unchanged: ρ_w g h_open = (ρ_Hg - ρ_w) g h_Hg.", "Therefore h_open = [(13600 - 1000) / 1000] × h_Hg = 12.6 × 8 cm = 100.8 cm."], "optionNotes": ["Wrong — Does not match 12.6 × 8.", "Wrong — Does not match 12.6 × 8.", "Wrong — 80 cm is 10 × 8 (rough factor of 10 instead of 12.6).", "Correct — h_open = 12.6 × 8 cm = 100.8 cm.", "Wrong — Does not match 12.6 × 8."]}, {"id": 44, "topic": "Venturi Meter", "text": "An ideal liquid of density 850 kg/m³ flows from a horizontal tube of radius (1 cm) to a second horizontal tube of radius (0.5 cm). A pressure difference (ΔP) exists between the tubes. The flow rate as a function of (ΔP), in SI units is expressed by", "options": ["4.24 × 10⁻³ / √(ΔP)", "16.5 (ΔP)^(2/3)", "2.62 × 10⁻⁵ / ΔP", "3.93 × 10⁻⁶ √(ΔP)", "1.31 × 10⁻⁴ ΔP"], "answer": 3, "hint": "Q = A₁ v₁ = A₁ · √[ 2 / (ρ ((r₁/r₂)⁴ - 1)) ] · √(ΔP). Compute the constant coefficient in front of √(ΔP)!", "steps": ["From the Venturi velocity equation: v₁ = √[ 2 ΔP / (ρ ((r₁/r₂)⁴ - 1)) ] = √[ 2 / (ρ ((r₁/r₂)⁴ - 1)) ] · √(ΔP).", "Compute (r₁ / r₂)⁴ - 1 = (1 / 0.5)⁴ - 1 = 2⁴ - 1 = 16 - 1 = 15.", "Substitute ρ = 850 kg/m³: coefficient inside square root = 2 / (850 × 15) = 2 / 12,750 = 1.5686 × 10⁻⁴.", "Take square root: √(1.5686 × 10⁻⁴) = 0.012524.", "Multiply by inlet area A₁ = π (0.01 m)² = 3.1416 × 10⁻⁴ m²: C = 3.1416 × 10⁻⁴ × 0.012524 = 3.935 × 10⁻⁶.", "Therefore Q = 3.93 × 10⁻⁶ √(ΔP) in m³/s."], "optionNotes": ["Wrong — Flow rate increases with √(ΔP), never inversely proportional to √(ΔP).", "Wrong — Wrong exponent (2/3 instead of 1/2) and wrong constant.", "Wrong — Wrong functional form (1/ΔP instead of √ΔP).", "Correct — Q scales directly with √(ΔP), with exact SI coefficient 3.93 × 10⁻⁶.", "Wrong — Linear in ΔP applies to viscous Poiseuille flow (cancelled!), NOT ideal Bernoulli/Venturi flow."]}, {"id": 45, "topic": "Venturi Meter", "givenFrom": "From Q44: Q = 3.935 × 10⁻⁶ √(ΔP) in m³/s (with ΔP in Pa).", "text": "In the previous problem, if (ΔP = 6 kPa), the flow rate, in cm³/s, is", "options": ["0.407", "47.84", "2834", "618", "305"], "answer": 4, "hint": "Plug ΔP = 6000 Pa into Q = 3.935 × 10⁻⁶ √(ΔP), then multiply by 10⁶ to convert m³/s to cm³/s!", "steps": ["Convert ΔP to Pa: ΔP = 6 kPa = 6000 Pa.", "Evaluate Q in m³/s: Q = 3.935 × 10⁻⁶ × √6000 = 3.935 × 10⁻⁶ × 77.460 = 3.048 × 10⁻⁴ m³/s.", "Convert m³/s to cm³/s (multiply by 10⁶): Q = 3.048 × 10⁻⁴ × 10⁶ = 304.8 cm³/s ≈ 305 cm³/s."], "optionNotes": ["Wrong — Comes from plugging ΔP = 6000 into wrong option (A) or (C) of Q44.", "Wrong — Does not match 3.935 × √6000.", "Wrong — Too large by ~9×.", "Wrong — Almost double the real value (305 × 2 ≈ 610).", "Correct — Q = 3.935 × √6000 = 304.8 cm³/s ≈ 305 cm³/s."]}, {"id": 46, "topic": "Venturi Meter", "givenFrom": "From Q44: Q = 3.935 × 10⁻⁶ √(ΔP) (or from Q45: Q = 305 cm³/s at ΔP = 6 kPa).", "text": "In the previous problem, for the flow rate to be (431 cm³/s), ΔP, in kPa, must be", "options": ["12", "8", "31", "24", "46"], "answer": 0, "hint": "Super fast ratio shortcut! Since Q ∝ √(ΔP), ΔP₂ / ΔP₁ = (Q₂ / Q₁)² = (431 / 305)²!", "steps": ["Method 1 (Direct formula): Convert Q = 431 cm³/s = 4.31 × 10⁻⁴ m³/s.", "From Q = 3.935 × 10⁻⁶ √(ΔP): √(ΔP) = (4.31 × 10⁻⁴) / (3.935 × 10⁻⁶) = 109.53.", "Square both sides: ΔP = (109.53)² = 11,997 Pa ≈ 12,000 Pa = 12 kPa.", "Method 2 (Fast Shortcut from Q45): ΔP₂ = 6 kPa × (431 / 305)² = 6 × (1.413)² = 6 × 2.00 = 12 kPa!"], "optionNotes": ["Correct — Doubling ΔP from 6 kPa to 12 kPa multiplies Q by √2 (305 × 1.414 = 431 cm³/s).", "Wrong — Too small; 8 kPa would give Q ≈ 352 cm³/s.", "Wrong — Way too large.", "Wrong — 24 kPa (4 × 6 kPa) would DOUBLE Q to 610 cm³/s, not 431 cm³/s.", "Wrong — Way too large."]}, {"id": 47, "topic": "Venturi Meter", "text": "Water (ρ = 10³ kg/m³) flows in a horizontal pipe of cross-sectional area (0.07 m²) that has a smooth reduction to (5 × 10⁻³ m²). Two open-to-air manometer tubes are attached to the two cross-sections and show a (12-cm) difference in water levels. The speed, in m/s, in the narrow cross-section is", "options": ["0.93", "4.1", "1.54", "0.19", "6.44"], "answer": 2, "hint": "Find v₁ first using open-tube ΔP = ρ g h (so ρ cancels!), then multiply by A₁/A₂ = 0.07 / 0.005 = 14 to get v₂!", "steps": ["Calculate area ratio: A₁ / A₂ = 0.07 / (5 × 10⁻³) = 14, so (A₁ / A₂)² = 196.", "For open-to-air tubes, ΔP = ρ g h, so ρ cancels in the Venturi formula: v₁ = √[ 2 g h / ((A₁/A₂)² - 1) ].", "Substitute g = 9.8, h = 0.12 m: v₁ = √[ (2 × 9.8 × 0.12) / (196 - 1) ] = √[ 2.352 / 195 ] = √0.012062 = 0.10983 m/s.", "Solve for speed in the NARROW section via Continuity: v₂ = v₁ (A₁ / A₂) = 0.10983 × 14 = 1.538 m/s ≈ 1.54 m/s."], "optionNotes": ["Wrong — Does not match v₂.", "Wrong — Too large; happens if you forget to square A₁/A₂.", "Correct — v₁ = 0.1098 m/s, so v₂ = 14 × 0.1098 = 1.54 m/s.", "Wrong — Close to v₁ (0.11 m/s), not v₂!", "Wrong — Too large."]}, {"id": 48, "topic": "Venturi Meter", "givenFrom": "From Q47: Main (wide) pipe speed v₁ = 0.10983 m/s.", "text": "In the previous problem, the kinetic energy per unit mass, in J/kg, at the main pipe is", "options": ["5 × 10⁻⁴", "6 × 10⁻³", "2 × 10⁻³", "4 × 10⁻⁴", "10⁻³"], "answer": 1, "hint": "Kinetic energy per unit MASS is ½ v₁² (NO ρ!). Use v₁ = 0.1098 m/s from the main pipe.", "steps": ["Recall kinetic energy per unit mass: KE / m = ½ v₁² (in J/kg; density ρ divides out).", "From Q47, main-pipe speed is v₁ = 0.10983 m/s.", "Compute: KE / m = ½ × (0.10983)² = ½ × 0.012062 = 6.03 × 10⁻³ J/kg ≈ 6 × 10⁻³ J/kg."], "optionNotes": ["Wrong — Off by >10×.", "Correct — ½ × (0.1098)² = 6.03 × 10⁻³ J/kg ≈ 6 × 10⁻³ J/kg.", "Wrong — Off by 3×.", "Wrong — Off by 15×.", "Wrong — Off by 6×."]}, {"id": 49, "topic": "Venturi Meter", "givenFrom": "From Q47: A₂ = 5 × 10⁻³ m², v₂ = 1.538 m/s (or A₁ = 0.07 m², v₁ = 0.10983 m/s).", "text": "In the previous problem, the flow rate, in m³/s, of the water is", "options": ["2.5 × 10⁻⁵", "7.7 × 10⁻³", "4.1 × 10⁻⁵", "5.8 × 10⁻⁴", "1.6 × 10⁻³"], "answer": 1, "hint": "Q = A₂ · v₂ = (5 × 10⁻³) × 1.538!", "steps": ["Use Q = A₂ v₂ with A₂ = 5 × 10⁻³ m² and v₂ = 1.538 m/s.", "Q = 5 × 10⁻³ × 1.538 = 7.69 × 10⁻³ m³/s ≈ 7.7 × 10⁻³ m³/s.", "(Check with wide section: Q = A₁ v₁ = 0.07 × 0.10983 = 7.69 × 10⁻³ m³/s — identical!)"], "optionNotes": ["Wrong — Way too small.", "Correct — Q = 5 × 10⁻³ × 1.54 = 7.7 × 10⁻³ m³/s.", "Wrong — Way too small.", "Wrong — Off by ~13×.", "Wrong — Close to v₂ = 1.54 × 10⁻³ (forgetting the factor of 5 in A₂)."]}, {"id": 50, "topic": "Large Tank", "text": "Bernoulli's equation as applied for an uncovered water tank with a small orifice close to its base is", "options": ["P₁/ρ = P₂/ρ + g h₂ + 0.5 v₂²", "P₁/ρ + 0.5 v₁² = P₂/ρ + g h₁", "P₀ + g ρ h₁ = 0.5 ρ v₂²", "P₁ + 0.5 ρ v₁² = P₂", "g h₁ = 0.5 v₂²"], "answer": 4, "hint": "Both the uncovered top and the orifice exit are at P_atm (they cancel!), h₂ = 0, and v₁ ≈ 0 (large tank approximation).", "steps": ["Start with Bernoulli per unit mass: P₁/ρ + g h₁ + ½ v₁² = P₂/ρ + g h₂ + ½ v₂².", "Uncovered top and open orifice are both exposed to atmospheric pressure: P₁ = P₂ = P_atm, so pressure terms cancel.", "Set the orifice as reference level: h₂ = 0.", "Because the orifice is very small (A₂ ≪ A₁), surface speed v₁ ≈ 0, so ½ v₁² ≈ 0.", "What remains is Torricelli's form of Bernoulli: g h₁ = 0.5 v₂² (which gives v₂ = √(2 g h₁))."], "optionNotes": ["Wrong — Keeps P₁ and P₂ uncancelled and puts h₂ instead of h₁ on the wrong side.", "Wrong — Completely swaps which side has kinetic energy and potential energy.", "Wrong — Keeps P₀ on the left while forgetting P₀ on the right (both sides are open to air, so P₀ cancels!).", "Wrong — Drops gravity completely and treats it like a horizontal pipe.", "Correct — Cancelling P_atm, setting h₂ = 0, and taking v₁ ≈ 0 reduces Bernoulli directly to g h₁ = 0.5 v₂²."]}, {"id": 51, "topic": "Large Tank", "text": "A cylindrical tank of diameter 1 m has a hole of diameter (10 mm) near its base. The height of water in the tank is (2 m). The rate of water discharge through the hole, in m³/s, is", "options": ["12.59 × 10⁻⁴", "19.67 × 10⁻⁴", "4.92 × 10⁻⁴", "5.5 × 10⁻³", "14.07 × 10⁻⁴"], "answer": 2, "hint": "Find exit speed v₂ = √(2gh), then multiply by hole area A₂ = π r₂² (careful: diameter is 10 mm → radius r₂ = 5 mm = 0.005 m!).", "steps": ["Compute exit speed via Torricelli's Law: v₂ = √(2 g h) = √(2 × 9.8 × 2) = √39.2 = 6.261 m/s.", "Convert hole diameter D₂ = 10 mm to radius in meters: r₂ = 5 mm = 5 × 10⁻³ m.", "Compute hole area: A₂ = π r₂² = π (5 × 10⁻³)² = 7.854 × 10⁻⁵ m².", "Calculate discharge rate: Q = A₂ v₂ = 7.854 × 10⁻⁵ × 6.261 = 4.917 × 10⁻⁴ m³/s ≈ 4.92 × 10⁻⁴ m³/s."], "optionNotes": ["Wrong — Does not match A₂ v₂.", "Wrong — TRAP! 19.67 × 10⁻⁴ is 4 × 4.92 × 10⁻⁴ — what you get if you plug DIAMETER (10 mm) into π r² instead of radius (5 mm)!", "Correct — Q = π (0.005)² × √(2 × 9.8 × 2) = 4.92 × 10⁻⁴ m³/s.", "Wrong — Off by >10×.", "Wrong — Does not match A₂ v₂."]}, {"id": 52, "topic": "Large Tank", "text": "A large storage tank, open at the top and filled with water, develops a small orifice in its side at a point (16 m) below the water level. The flow rate from the leak is (2.5 × 10⁻³ m³/min). The speed at which water leaves the orifice, in m/s, is", "options": ["12.35", "17.71", "21.81", "7.05", "0.94"], "answer": 1, "hint": "Torricelli's Law directly! v₂ = √(2 g h) with h = 16 m (you don't need Q for this part).", "steps": ["Apply Torricelli's Law with h = 16 m (height of water level above the orifice):", "v₂ = √(2 g h) = √(2 × 9.8 × 16) = √313.6 = 17.709 m/s ≈ 17.71 m/s."], "optionNotes": ["Wrong — 12.52 m/s would be √(g h) (forgetting the factor of 2!).", "Correct — v₂ = √(2 × 9.8 × 16) = 17.71 m/s.", "Wrong — Too high; does not match √(313.6).", "Wrong — Too low.", "Wrong — Way too low."]}, {"id": 53, "topic": "Large Tank", "givenFrom": "From Q52: Flow rate Q = 2.5 × 10⁻³ m³/min, exit speed v₂ = 17.71 m/s.", "text": "In the previous problem, the orifice diameter, in mm, is", "options": ["2.41", "1.04", "0.11", "2.91", "1.73"], "answer": 4, "hint": "Convert Q from m³/min to m³/s (÷ 60!), find A₂ = Q / v₂ = π r₂², solve for r₂, and DOUBLE it to get DIAMETER in mm!", "steps": ["Convert flow rate to m³/s: Q = (2.5 × 10⁻³ m³/min) / 60 = 4.1667 × 10⁻⁵ m³/s.", "Find orifice area: A₂ = Q / v₂ = (4.1667 × 10⁻⁵) / 17.709 = 2.3529 × 10⁻⁶ m².", "Solve for radius: r₂ = √(A₂ / π) = √(2.3529 × 10⁻⁶ / π) = √(7.4895 × 10⁻⁷) = 8.654 × 10⁻⁴ m = 0.865 mm.", "Multiply by 2 to get DIAMETER: D₂ = 2 r₂ = 2 × 0.8654 mm = 1.731 mm ≈ 1.73 mm."], "optionNotes": ["Wrong — Does not match 2 √(Q / (π v₂)).", "Wrong — Too small (close to radius instead of diameter).", "Wrong — Way too small; forgetting the square root or unit conversion.", "Wrong — Does not match D₂.", "Correct — Q = 4.167×10⁻⁵ m³/s → r₂ = 0.865 mm → D₂ = 1.73 mm."]}, {"id": 54, "topic": "Large Tank", "text": "A cylindrical tank of radius (0.25 m) has a side-hole of radius (4 mm). Water level inside the tank is (0.15 m) above the side-hole. The time interval needed to empty the tank, in s, is", "options": ["284.1", "966.5", "683.5", "357.1", "505.1"], "answer": 2, "hint": "Use the draining-time formula with H_f = 0 (empty!): T = (r₁/r₂)² √(2/g) √(H_i). Convert both radii to the same unit!", "steps": ["Convert both radii to meters: r₁ = 0.25 m, r₂ = 4 mm = 0.004 m.", "Compute area ratio: A₁ / A₂ = (r₁ / r₂)² = (0.25 / 0.004)² = (62.5)² = 3906.25.", "Set H_i = 0.15 m and H_f = 0 (empty tank).", "Apply draining time formula: T = (A₁ / A₂) √(2 / g) [ √H_i - √0 ] = 3906.25 × √(2 / 9.8) × √0.15.", "Evaluate: √(2 / 9.8) = 0.45175, √0.15 = 0.38730 → T = 3906.25 × 0.45175 × 0.38730 = 683.45 s ≈ 683.5 s."], "optionNotes": ["Wrong — Too small by ~2.4×.", "Wrong — 966.5 s is √2 × 683.5 s (using 2/√g instead of √(2/g)!).", "Correct — T = (62.5)² × √(2/9.8) × √0.15 = 683.5 s.", "Wrong — Almost half of 683.5 s (forgetting the factor of 2 from the integral — i.e., wrongly using V/Q_initial!).", "Wrong — Does not match T."]}, {"id": 55, "topic": "Large Tank", "text": "A village maintains a large tank with an open top, containing water for emergencies. The water can drain from the tank through a hose of diameter (6.6 cm). The hose ends with a nozzle of diameter (2.2 cm). A rubber stopper is inserted into the nozzle. The water level in the tank is kept (7.5 m) above the nozzle. When the stopper is removed, what mass of water, in tons, flows from the nozzle in (2 hours)?", "options": ["8.42", "33.2", "27.9", "0.28", "1218"], "answer": 1, "hint": "TRAP CHECK: 'water level is KEPT 7.5 m above the nozzle' → CONSTANT level! Do NOT use the draining-time integral! Just use v_nozzle = √(2gh) and m = ρ Q t.", "steps": ["Because the water level is KEPT constant at h = 7.5 m, the exit speed at the nozzle stays constant: v_n = √(2 g h) = √(2 × 9.8 × 7.5) = √147 = 12.124 m/s.", "Compute nozzle cross-sectional area (D_n = 2.2 cm → r_n = 1.1 cm = 0.011 m): A_n = π (0.011)² = 3.8013 × 10⁻⁴ m².", "Compute constant volume flow rate: Q = A_n v_n = 3.8013 × 10⁻⁴ × 12.124 = 4.6088 × 10⁻³ m³/s.", "Compute total mass discharged in t = 2 hours = 2 × 3600 = 7200 s: m = ρ Q t = 1000 × 4.6088 × 10⁻³ × 7200 = 33,183 kg.", "Convert kg to metric tons (1 ton = 1000 kg): m = 33,183 / 1000 = 33.18 tons ≈ 33.2 tons."], "optionNotes": ["Wrong — ~1/4 of 33.2 tons (forgetting a factor of 4 in area/diameter).", "Correct — Constant level gives constant Q = 4.61×10⁻³ m³/s; over 7200 s, m = 33.2 tons.", "Wrong — Does not match ρ Q t.", "Wrong — Off by ~120× (forgetting to convert hours to seconds).", "Wrong — Way too large (using the hose diameter 6.6 cm instead of the nozzle diameter 2.2 cm gives 9× more area, or mixing units)."]}, {"id": 56, "topic": "Large Tank", "givenFrom": "From Q55: Hose diameter D_hose = 6.6 cm, nozzle diameter D_nozzle = 2.2 cm, nozzle exit speed v_n = 12.124 m/s.", "sheetNote": "Sheet Text Typo: The sheet prints 'the pressure of the speed of water in the hose, in m/s' — 'the pressure of' is a copy-paste typo; it asks for the speed of water in the hose.", "text": "In the previous problem, the speed of water in the hose, in m/s, is", "options": ["1.35", "2.46", "3.57", "4.68", "5.79"], "answer": 0, "hint": "Simple Continuity between the hose (6.6 cm) and the nozzle (2.2 cm): v_hose = v_nozzle × (D_nozzle / D_hose)²!", "steps": ["Apply Continuity between the hose and the nozzle: A_hose v_hose = A_nozzle v_nozzle.", "Use the diameter ratio shortcut: v_hose = v_nozzle × (D_nozzle / D_hose)² = 12.124 × (2.2 / 6.6)².", "Notice 2.2 / 6.6 = 1/3, so (1/3)² = 1/9.", "Compute: v_hose = 12.124 / 9 = 1.347 m/s ≈ 1.35 m/s."], "optionNotes": ["Correct — v_hose = 12.124 × (2.2 / 6.6)² = 12.124 / 9 = 1.35 m/s.", "Wrong — Does not match v_n / 9.", "Wrong — Does not match v_n / 9.", "Wrong — Close to 12.124 / 3 = 4.04 (forgetting to square the diameter ratio!).", "Wrong — Does not match v_n / 9."]}, {"id": 57, "topic": "Large Tank", "givenFrom": "From Q55–Q56: Water ρ = 1000 kg/m³, v_hose = 1.347 m/s, v_nozzle = 12.124 m/s, nozzle exits to atmospheric pressure P_atm = 1.013 × 10⁵ Pa at the same height.", "text": "In the previous problem, the pressure of the flowing water in the hose just behind the nozzle, in Pa, is", "options": ["1.74 × 10⁵", "8.8 × 10⁴", "7.4 × 10⁴", "2.5 × 10⁴", "1.03 × 10⁵"], "answer": 0, "hint": "Apply horizontal Bernoulli between the hose just behind the nozzle (P_hose, v_hose) and the nozzle exit (P_atm, v_nozzle)!", "steps": ["Just behind the nozzle, the hose and nozzle exit are at the same height (h_hose = h_nozzle).", "Apply horizontal Bernoulli: P_hose + ½ ρ v_hose² = P_atm + ½ ρ v_nozzle².", "Rearrange: P_hose = P_atm + ½ ρ (v_nozzle² - v_hose²).", "Compute kinetic difference: ½ × 1000 × (12.124² - 1.347²) = 500 × (147.0 - 1.815) = 500 × 145.185 = 72,593 Pa = 7.26 × 10⁴ Pa.", "Add P_atm = 1.013 × 10⁵ Pa: P_hose = 101,300 + 72,593 = 173,893 Pa ≈ 1.74 × 10⁵ Pa."], "optionNotes": ["Correct — P_hose = 1.013×10⁵ + 7.26×10⁴ = 1.74 × 10⁵ Pa.", "Wrong — Below atmospheric pressure; impossible because water slows down inside the wider hose, so P_hose must exceed P_atm!", "Wrong — TRAP! 7.3 × 10⁴ Pa is only the GAUGE pressure (P_hose - P_atm); you forgot to add P_atm = 1.013 × 10⁵ Pa!", "Wrong — Below atmospheric pressure.", "Wrong — Way too close to P_atm (missing the huge dynamic pressure drop across the nozzle)."]}, {"id": 58, "topic": "Large Tank", "text": "A cylindrical tank of diameter (2 m) has a hole of radius (14 mm) at its bottom. If the maximum height of water in the tank is (2.5 m), the time required to discharge 60% of water, in minutes, is", "options": ["39.1", "22.3", "15.3", "43.8", "7.4"], "answer": 1, "hint": "DOUBLE TRAP! (1) Tank gives DIAMETER 2 m → r₁ = 1 m, hole gives RADIUS r₂ = 14 mm. (2) Discharging 60% leaves 40% remaining → H_f = 0.40 × 2.5 = 1.0 m!", "steps": ["Trap 1 (Diameter vs Radius): Tank diameter D₁ = 2 m → r₁ = 1.0 m. Hole radius r₂ = 14 mm = 0.014 m. Area ratio: A₁/A₂ = (1.0 / 0.014)² = 5102.04.", "Trap 2 ('Discharge 60%'): If 60% leaves, 40% REMAINS! So H_f = 0.40 × 2.5 m = 1.0 m (NOT 0.60 × 2.5!).", "Apply draining-time formula: T = (A₁ / A₂) √(2 / g) [ √H_i - √H_f ] = 5102.04 × √(2 / 9.8) × [ √2.5 - √1.0 ].", "Evaluate: √(2/9.8) = 0.45175; √2.5 - 1 = 1.58114 - 1 = 0.58114.", "Multiply: T = 5102.04 × 0.45175 × 0.58114 = 1339.4 s.", "Convert seconds to minutes: T = 1339.4 / 60 = 22.32 min ≈ 22.3 min."], "optionNotes": ["Wrong — Does not match; close to forgetting to subtract √H_f (full empty time is 60.7 min).", "Correct — With r₁ = 1 m and H_f = 0.40 × 2.5 = 1.0 m, T = 1339.4 s = 22.3 min.", "Wrong — TRAP! 13.7–15.3 min is close to plugging H_f = 0.60 × 2.5 = 1.5 m (forgetting that 40% remains, not 60%)!", "Wrong — Almost double 22.3 min.", "Wrong — Too small by 3×."]}, {"id": 59, "topic": "Large Tank", "givenFrom": "From Q58: Tank r₁ = 1.0 m, hole r₂ = 0.014 m (A₁/A₂ = 5102.04), initial height H_i = 2.5 m.", "text": "In the previous problem, the height, in cm, of water in the tank after (20 min) from the start of discharge is", "options": ["132", "54", "113", "173", "35"], "answer": 2, "hint": "Plug T = 20 × 60 = 1200 s into T = (A₁/A₂)√(2/g)[√H_i - √H_f] and solve for √H_f, then square it and convert m → cm!", "steps": ["Convert time to seconds: T = 20 min × 60 = 1200 s.", "Compute the tank constant K = (A₁ / A₂) √(2 / g) = 5102.04 × 0.45175 = 2304.87 s/m^(1/2).", "From T = K (√H_i - √H_f), solve for √H_f: √H_f = √2.5 - (1200 / 2304.87) = 1.58114 - 0.52064 = 1.06050.", "Square both sides: H_f = (1.06050)² = 1.1247 m.", "Convert to cm: H_f = 112.5 cm ≈ 113 cm. (Sanity check: at 22.3 min height is 100 cm, so at 20 min it must be slightly above 100 cm!)"], "optionNotes": ["Wrong — Too high; 132 cm corresponds to an earlier time (~16 min).", "Wrong — Too low; at 22.3 min (Q58) water is still at 100 cm, so at 20 min it CANNOT be below 100 cm!", "Correct — H_f = (1.5811 - 0.5206)² = 1.125 m ≈ 113 cm.", "Wrong — Too high; corresponds to only ~10 min.", "Wrong — Way too low (must be > 100 cm since 20 min < 22.3 min)."]}, {"id": 60, "topic": "Large Tank", "text": "A cylindrical tank of diameter (70 cm) has a side-hole of diameter (4 mm) at its bottom. If the original height of water is (1.2 m), the time required to discharge 60% of water, in minutes, is", "options": ["5500", "56.9", "72.13", "92.84", "32.9"], "answer": 3, "hint": "Both are diameters (700 mm and 4 mm), so A₁/A₂ = (700/4)² = 30,625. Discharging 60% leaves 40% → H_f = 0.40 × 1.2 = 0.48 m!", "steps": ["Convert both diameters to mm: D₁ = 70 cm = 700 mm, D₂ = 4 mm.", "Compute area ratio: A₁ / A₂ = (D₁ / D₂)² = (700 / 4)² = (175)² = 30,625.", "Discharge 60% → 40% remains: H_f = 0.40 × 1.2 m = 0.48 m.", "Compute T = (A₁/A₂) √(2/g) [ √1.2 - √0.48 ] = 30,625 × 0.45175 × (1.09545 - 0.69282).", "Evaluate: T = 13,835 × 0.40263 = 5570.3 s.", "Convert to minutes: T = 5570.3 / 60 = 92.84 min."], "optionNotes": ["Wrong — TRAP! ~5570 is the time in SECONDS, not minutes!", "Wrong — TRAP! 56.9 min is what you get if you wrongly use H_f = 0.60 × 1.2 = 0.72 m instead of 0.40 × 1.2 = 0.48 m!", "Wrong — Does not match T.", "Correct — T = 5570.3 s / 60 = 92.84 min.", "Wrong — Too small."]}, {"id": 61, "topic": "Large Tank", "givenFrom": "From Q60: D₁ = 700 mm, D₂ = 4 mm (A₁/A₂ = 30,625), H_i = 1.2 m.", "text": "In the previous problem, the instantaneous exit speed, in m/s, after (44 min) from the start of discharge is", "options": ["13.5", "0.44", "7.21", "2.95", "4"], "answer": 4, "hint": "Two-step problem! (1) Plug T = 44 × 60 = 2640 s into the draining formula to find H_f. (2) Plug H_f into Torricelli v₂ = √(2 g H_f)!", "steps": ["Convert T = 44 min × 60 = 2640 s. Tank constant K = (A₁/A₂) √(2/g) = 30,625 × 0.45175 = 13,835 s/m^(1/2).", "Find √H_f at t = 44 min: √H_f = √1.2 - (2640 / 13,835) = 1.09545 - 0.19082 = 0.90463.", "Notice a super cool algebraic shortcut: v₂ = √(2 g H_f) = √(2g) × √H_f (you don't even have to square and unsquare!).", "Compute: v₂ = √(2 × 9.8) × 0.90463 = 4.4272 × 0.90463 = 4.005 m/s ≈ 4 m/s. (Check: H_f = 0.818 m → √(2×9.8×0.818) = 4.00 m/s.)"], "optionNotes": ["Wrong — Way too fast (even initial exit speed at h = 1.2 m is only √(2×9.8×1.2) = 4.85 m/s!).", "Wrong — Way too slow.", "Wrong — Faster than initial exit speed (4.85 m/s), which is physically impossible!", "Wrong — Too slow (corresponds to a much later time).", "Correct — At t = 44 min, H_f = 0.818 m and v₂ = √(2×9.8×0.818) = 4.00 m/s."]}, {"id": 62, "topic": "Large Tank", "givenFrom": "From Q60–Q61: D₁ = 700 mm, D₂ = 4 mm (A₁/A₂ = 30,625), exit speed at 44 min is v₂ = 4.00 m/s.", "text": "In the previous problem, the instantaneous speed for the water's surface layer inside the tank, in cm/s, after (44 min) from the start of discharge is", "options": ["0.099", "0.089", "0.062", "0.1", "0.013"], "answer": 4, "hint": "Do NOT answer zero! Use exact Continuity: v₁ = v₂ × (D₂ / D₁)², and convert m/s to cm/s (× 100)!", "steps": ["Use exact Continuity between the tank surface (1) and the hole (2): A₁ v₁ = A₂ v₂ → v₁ = v₂ (A₂ / A₁) = v₂ (D₂ / D₁)².", "Substitute v₂ = 4.005 m/s and (D₁ / D₂)² = 30,625: v₁ = 4.005 / 30,625 = 1.308 × 10⁻⁴ m/s.", "Convert m/s to cm/s (multiply by 100): v₁ = 1.308 × 10⁻⁴ × 100 = 0.0131 cm/s ≈ 0.013 cm/s."], "optionNotes": ["Wrong — Too large by ~7.5×.", "Wrong — Too large by ~7×.", "Wrong — Too large by ~5×.", "Wrong — Too large by ~7.6×.", "Correct — v₁ = 4.005 / 30,625 = 1.31 × 10⁻⁴ m/s = 0.013 cm/s."]}, {"id": 63, "topic": "Large Tank", "text": "A cylindrical tank of radius (30 cm) has a side-hole of radius (3 mm) at its bottom. If the original height of water is (1.2 m), the time required to reduce the height of the water to 20% of its original value is", "options": ["2735.6 min", "0.76 h", "1367.8 s", "2.2 h", "113.4 min"], "answer": 1, "hint": "WATCH THE WORDING! 'Reduce TO 20%' means H_f = 0.20 × 1.2 = 0.24 m directly! Also check the units on every option (min vs h vs s)!", "steps": ["Convert both radii to mm: r₁ = 30 cm = 300 mm, r₂ = 3 mm → A₁ / A₂ = (300 / 3)² = 100² = 10,000.", "Read wording carefully: 'reduce TO 20% of its original value' means H_f = 0.20 × 1.2 m = 0.24 m.", "Compute T in seconds: T = 10,000 × √(2 / 9.8) × [ √1.2 - √0.24 ] = 4517.54 × (1.09545 - 0.48990).", "Evaluate: T = 4517.54 × 0.60555 = 2735.6 s.", "Check option units carefully! Option (A) says 2735.6 MIN (wrong unit!), Option (C) is half of 2735.6 s. Convert 2735.6 s to hours: 2735.6 / 3600 = 0.760 h = 0.76 h!"], "optionNotes": ["Wrong — HUGE UNIT TRAP! 2735.6 is the exact number in SECONDS, NOT minutes!", "Correct — 2735.6 s ÷ 3600 s/h = 0.76 h.", "Wrong — 1367.8 s is HALF of 2735.6 s (missing the factor of 2 from the integral).", "Wrong — Way too long (the entire tank empties in 4949 s = 1.37 h!).", "Wrong — 113.4 min = 6804 s, longer than the full emptying time (82.5 min)."]}, {"id": 64, "topic": "Large Tank", "givenFrom": "From Q63: r₁ = 300 mm, r₂ = 3 mm (A₁/A₂ = 10,000), H_i = 1.2 m.", "sheetNote": "Rounding Note: Exact g = 9.8 m/s² gives 31.8 cm; intermediate rounding (√(2/g) ≈ 0.45, √H_f ≈ 0.56) gives 31.4 cm ≈ 31 cm (Option E).", "text": "In the previous problem, the height of the water in the tank, in cm, after (40 min) from the start of discharge is", "options": ["52", "25", "0", "13", "31"], "answer": 4, "hint": "Plug T = 40 × 60 = 2400 s into T = (A₁/A₂)√(2/g)[√H_i - √H_f] and solve for H_f in cm!", "steps": ["Convert time to seconds: T = 40 min × 60 = 2400 s.", "Tank constant: K = 10,000 × √(2 / 9.8) = 4517.5 s/m^(1/2).", "Solve for √H_f: √H_f = √1.2 - (2400 / 4517.5) = 1.09545 - 0.53126 = 0.5642.", "Square both sides: H_f = (0.5642)² = 0.318 m = 31.8 cm (with 2-sig-fig intermediate rounding 0.56² = 0.314 m ≈ 31 cm, matching Option E)."], "optionNotes": ["Wrong — Too high (52 cm happens much earlier, around 28 min).", "Wrong — 24 cm happens at 45.6 min (Q63: 0.76 h), so at 40 min water MUST be higher than 24 cm!", "Wrong — Tank takes 82.5 min to empty completely, so it is far from empty at 40 min.", "Wrong — Way too low (must be > 24 cm since 40 min < 45.6 min).", "Correct — H_f ≈ 31.8 cm (rounds to 31 cm with intermediate rounding; closest and only valid option > 24 cm and < 50 cm)."]}, {"id": 65, "topic": "Large Tank", "givenFrom": "From Q63: r₁ = 300 mm, r₂ = 3 mm (A₁/A₂ = 10,000), H_i = 1.2 m.", "sheetNote": "Rounding Note: Exact g = 9.8 m/s² gives 3.09 m/s, rounded to 3 m/s (Option E) in the sheet.", "text": "In the previous problem, the instantaneous exit speed, in m/s, after (½ h) from the start of discharge is", "options": ["6", "1.5", "2.4", "4.8", "3"], "answer": 4, "hint": "Convert ½ h = 1800 s, find √H_f from the draining formula, then multiply by √(2g) to get v₂!", "steps": ["Convert time to seconds: T = 0.5 h × 3600 = 1800 s.", "Find √H_f: √H_f = √1.2 - (1800 / 4517.5) = 1.09545 - 0.39845 = 0.6970.", "Find height H_f = (0.6970)² = 0.4858 m.", "Apply Torricelli's Law: v₂ = √(2 × 9.8 × 0.4858) = 3.086 m/s ≈ 3 m/s."], "optionNotes": ["Wrong — Faster than the initial exit speed (4.85 m/s), which is impossible!", "Wrong — Half of the real exit speed.", "Wrong — Too slow (corresponds to ~42 min).", "Wrong — 4.85 m/s is the INITIAL exit speed at t = 0 (h = 1.2 m), not after 30 minutes!", "Correct — At t = 1800 s, H_f = 0.486 m and v₂ = √(2 × 9.8 × 0.486) = 3.09 m/s ≈ 3 m/s."]}, {"id": 66, "topic": "Large Tank", "givenFrom": "From Q63 & Q65: r₁ = 300 mm, r₂ = 3 mm (A₁/A₂ = 10,000), exit speed after ½ h is v₂ ≈ 3 m/s.", "text": "In the previous problem, the instantaneous speed for the water's surface layer inside the tank, in m/s, after (½ h) from the start of discharge is", "options": ["0.3", "0.03", "0.003", "3 × 10⁻⁴", "3"], "answer": 3, "hint": "Use Continuity: v₁ = v₂ × (r₂ / r₁)² = 3 × (3 / 300)² = 3 × 10⁻⁴ m/s!", "steps": ["Apply exact Continuity: A₁ v₁ = A₂ v₂ → v₁ = v₂ (r₂ / r₁)².", "Substitute v₂ = 3 m/s and r₂ / r₁ = 3 mm / 300 mm = 1 / 100 = 10⁻².", "Square the radius ratio: (10⁻²)² = 10⁻⁴.", "Compute surface speed: v₁ = 3 × 10⁻⁴ m/s."], "optionNotes": ["Wrong — Off by 10³ (power-of-10 error).", "Wrong — 0.03 m/s = 3 × 10⁻² m/s: TRAP of using (r₂/r₁) WITHOUT squaring it!", "Wrong — Off by 10× (misconverting cm to mm).", "Correct — v₁ = 3 × (3 / 300)² = 3 × 10⁻⁴ m/s.", "Wrong — 3 m/s is the exit speed v₂ at the hole, NOT the tank surface speed v₁!"]}];
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+    const STORAGE_KEY = 'emp031_fluid_dynamics_quiz_v1';
+
+    const TOPICS = [
+      'All',
+      'Foundations & Continuity',
+      'Bernoulli & Pipes',
+      'Venturi Meter',
+      'Large Tank',
+      'Wrong Only',
+      'Unanswered'
+    ];
+
+    const DIAGRAMS = {
+      q31: `
+        <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="water31" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#bae6fd"/>
+              <stop offset="100%" stop-color="#7dd3fc"/>
+            </linearGradient>
+          </defs>
+          <path d="M 20 22 L 105 22 L 145 36 L 215 36 L 255 22 L 340 22 L 340 66 L 255 66 L 215 52 L 145 52 L 105 66 L 20 66 Z" fill="url(#water31)" stroke="#0f172a" stroke-width="2"/>
+          <path d="M 75 66 L 75 128 Q 75 142 90 142 L 165 142 Q 180 142 180 128 L 180 52" fill="none" stroke="#0f172a" stroke-width="14" stroke-linecap="round"/>
+          <path d="M 75 66 L 75 128 Q 75 142 90 142 L 165 142 Q 180 142 180 128 L 180 52" fill="none" stroke="#bae6fd" stroke-width="10"/>
+          <path d="M 75 112 L 75 128 Q 75 142 90 142 L 165 142 Q 180 142 180 128 L 180 86" fill="none" stroke="#334155" stroke-width="10"/>
+          <line x1="85" y1="112" x2="170" y2="112" stroke="#b91c1c" stroke-dasharray="3,2" stroke-width="1.2"/>
+          <line x1="128" y1="86" x2="170" y2="86" stroke="#b91c1c" stroke-dasharray="3,2" stroke-width="1.2"/>
+          <line x1="132" y1="86" x2="132" y2="112" stroke="#b91c1c" stroke-width="1.5"/>
+          <text x="116" y="103" font-size="11" font-weight="700" fill="#b91c1c">h = 10 cm</text>
+          <text x="52" y="15" font-size="11" font-weight="700" fill="#0f172a">A₁ = 5 cm²</text>
+          <text x="155" y="29" font-size="11" font-weight="700" fill="#0f172a">A₂ = 1 cm²</text>
+          <text x="200" y="138" font-size="10" font-weight="600" fill="#334155">Mercury (13600 kg/m³)</text>
+        </svg>`,
+      q35: `
+        <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="oil35" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="100%" stop-color="#fcd34d"/>
+            </linearGradient>
+          </defs>
+          <path d="M 20 22 L 105 22 L 145 36 L 215 36 L 255 22 L 340 22 L 340 66 L 255 66 L 215 52 L 145 52 L 105 66 L 20 66 Z" fill="url(#oil35)" stroke="#0f172a" stroke-width="2"/>
+          <line x1="35" y1="44" x2="72" y2="44" stroke="#92400e" stroke-width="1.8"/>
+          <polygon points="72,40 80,44 72,48" fill="#92400e"/>
+          <path d="M 85 66 L 85 128 Q 85 142 100 142 L 165 142 Q 180 142 180 128 L 180 52" fill="none" stroke="#0f172a" stroke-width="14" stroke-linecap="round"/>
+          <path d="M 85 66 L 85 128 Q 85 142 100 142 L 165 142 Q 180 142 180 128 L 180 52" fill="none" stroke="#fde68a" stroke-width="10"/>
+          <path d="M 85 112 L 85 128 Q 85 142 100 142 L 165 142 Q 180 142 180 128 L 180 86" fill="none" stroke="#334155" stroke-width="10"/>
+          <line x1="95" y1="112" x2="170" y2="112" stroke="#b91c1c" stroke-dasharray="3,2" stroke-width="1.2"/>
+          <line x1="130" y1="86" x2="170" y2="86" stroke="#b91c1c" stroke-dasharray="3,2" stroke-width="1.2"/>
+          <line x1="136" y1="86" x2="136" y2="112" stroke="#b91c1c" stroke-width="1.5"/>
+          <text x="142" y="103" font-size="12" font-weight="800" fill="#b91c1c">h</text>
+          <text x="42" y="15" font-size="11" font-weight="800" fill="#0f172a">40.0 cm²</text>
+          <text x="152" y="29" font-size="11" font-weight="800" fill="#0f172a">10.0 cm²</text>
+          <text x="200" y="138" font-size="10" font-weight="600" fill="#334155">Mercury U-Tube</text>
+        </svg>`
+    };
+
+    let state = {
+      answers: {},
+      activeFilter: 'All',
+      currentIdxInFilter: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.answers === 'object') {
+            state.answers = parsed.answers;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers: state.answers }));
+      } catch (e) {}
+    }
+
+    function getFilteredQuestions() {
+      if (state.activeFilter === 'All') return QUESTIONS;
+      if (state.activeFilter === 'Wrong Only') {
+        return QUESTIONS.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer);
+      }
+      if (state.activeFilter === 'Unanswered') {
+        return QUESTIONS.filter(q => state.answers[q.id] === undefined);
+      }
+      return QUESTIONS.filter(q => q.topic === state.activeFilter);
+    }
+
+    function getCurrentQuestion() {
+      const list = getFilteredQuestions();
+      if (!list.length) return null;
+      if (state.currentIdxInFilter >= list.length) state.currentIdxInFilter = list.length - 1;
+      if (state.currentIdxInFilter < 0) state.currentIdxInFilter = 0;
+      return list[state.currentIdxInFilter];
+    }
+
+    function getStats() {
+      let correct = 0, wrong = 0;
+      QUESTIONS.forEach(q => {
+        const a = state.answers[q.id];
+        if (a !== undefined) {
+          if (a === q.answer) correct++;
+          else wrong++;
+        }
+      });
+      const answered = correct + wrong;
+      const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      return { correct, wrong, answered, total: QUESTIONS.length, pct };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById('filterBar');
+      const stats = getStats();
+      bar.innerHTML = '';
+      TOPICS.forEach(topic => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let label = topic;
+        if (topic === 'All') label = `All (${QUESTIONS.length})`;
+        else if (topic === 'Wrong Only') label = `Wrong (${stats.wrong})`;
+        else if (topic === 'Unanswered') label = `Left (${stats.total - stats.answered})`;
+        btn.className = 'filter-chip' + (state.activeFilter === topic ? ' active' : '');
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          state.activeFilter = topic;
+          state.currentIdxInFilter = 0;
+          renderAll();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderStats() {
+      const s = getStats();
+      document.getElementById('statCorrect').textContent = `${s.correct}✓`;
+      document.getElementById('statWrong').textContent = `${s.wrong}✗`;
+      document.getElementById('statPct').textContent = `${s.pct}%`;
+      document.getElementById('badgeWrongCount').textContent = String(s.wrong);
+      document.getElementById('barCorrect').style.width = `${(s.correct / s.total) * 100}%`;
+      document.getElementById('barWrong').style.width = `${(s.wrong / s.total) * 100}%`;
+    }
+
+    function renderTimeline() {
+      const sec = document.getElementById('timelineSection');
+      const track = document.getElementById('timelineTrack');
+      const list = getFilteredQuestions();
+      if (!list.length) {
+        sec.classList.add('hidden');
+        return;
+      }
+      sec.classList.remove('hidden');
+      track.innerHTML = '';
+
+      list.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIdxInFilter;
+        const ans = state.answers[q.id];
+        const isAnswered = ans !== undefined;
+        const isRight = isAnswered && ans === q.answer;
+
+        if (idx > 0) {
+          const prevQ = list[idx - 1];
+          const prevAns = state.answers[prevQ.id];
+          const line = document.createElement('div');
+          line.className = 'tl-line' + (prevAns !== undefined ? (prevAns === prevQ.answer ? ' ok' : ' bad') : '');
+          track.appendChild(line);
+        }
+
+        const node = document.createElement('button');
+        node.type = 'button';
+        node.setAttribute('data-tl-idx', String(idx));
+        let cls = 'tl-node';
+        if (isRight) cls += ' ok';
+        else if (isAnswered) cls += ' bad';
+        if (isCurrent) cls += ' current';
+        node.className = cls;
+        node.textContent = `Q${q.id}`;
+        node.addEventListener('click', () => {
+          state.currentIdxInFilter = idx;
+          renderTimeline();
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        track.appendChild(node);
+      });
+
+      const activeEl = track.querySelector('[data-tl-idx="' + state.currentIdxInFilter + '"]');
+      if (activeEl && activeEl.scrollIntoView) {
+        try { activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); } catch (e) {}
+      }
+    }
+
+    function renderQuestion() {
+      const list = getFilteredQuestions();
+      const emptyEl = document.getElementById('emptyFilterState');
+      const cardEl = document.getElementById('questionCard');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnClearOne = document.getElementById('btnClearOne');
+
+      if (!list.length) {
+        emptyEl.classList.remove('hidden');
+        cardEl.classList.add('hidden');
+        if (state.activeFilter === 'Wrong Only') {
+          document.getElementById('emptyFilterTitle').textContent = 'Zero wrong answers so far!';
+          document.getElementById('emptyFilterDesc').textContent = 'Keep solving — any mistakes you make will appear here automatically.';
+        } else {
+          document.getElementById('emptyFilterTitle').textContent = 'All questions in this view are completed!';
+          document.getElementById('emptyFilterDesc').textContent = 'Switch to All Questions or open your Report to review.';
+        }
+        btnPrev.disabled = true;
+        btnNext.disabled = true;
+        btnClearOne.disabled = true;
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      cardEl.classList.remove('hidden');
+
+      const q = getCurrentQuestion();
+      const selected = state.answers[q.id];
+      const isAnswered = selected !== undefined;
+
+      document.getElementById('qNumberBadge').textContent = `Sheet Q${q.id}`;
+      document.getElementById('qTopicBadge').textContent = q.topic;
+      document.getElementById('qCounter').textContent = `${state.currentIdxInFilter + 1} / ${list.length}`;
+
+      const givenBox = document.getElementById('givenBox');
+      if (q.givenFrom) {
+        givenBox.classList.remove('hidden');
+        document.getElementById('givenText').textContent = q.givenFrom;
+      } else {
+        givenBox.classList.add('hidden');
+      }
+
+      document.getElementById('qText').textContent = q.text;
+
+      const diagEl = document.getElementById('qDiagram');
+      if (q.svg && DIAGRAMS[q.svg]) {
+        diagEl.innerHTML = DIAGRAMS[q.svg];
+        diagEl.classList.remove('hidden');
+      } else {
+        diagEl.innerHTML = '';
+        diagEl.classList.add('hidden');
+      }
+
+      const optsEl = document.getElementById('optionsList');
+      optsEl.innerHTML = '';
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let cls = 'opt-btn';
+        if (isAnswered) {
+          cls += ' locked';
+          if (idx === q.answer) cls += ' correct';
+          else if (idx === selected) cls += ' wrong';
+          else cls += ' dim';
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="opt-letter">${LETTERS[idx]}</span>
+          <span class="opt-text">${escapeHtml(optText)}</span>
+          ${isAnswered && idx === q.answer ? '<span class="opt-mark ok">✓</span>' : ''}
+          ${isAnswered && idx === selected && selected !== q.answer ? '<span class="opt-mark bad">✗</span>' : ''}
+        `;
+        btn.addEventListener('click', () => {
+          state.answers[q.id] = idx;
+          saveState();
+          renderAll();
+        });
+        optsEl.appendChild(btn);
+      });
+
+      const solSec = document.getElementById('solutionSection');
+      if (isAnswered) {
+        solSec.classList.remove('hidden');
+        const isCorrect = selected === q.answer;
+        const verdictEl = document.getElementById('verdictBanner');
+        verdictEl.className = 'verdict ' + (isCorrect ? 'ok' : 'bad');
+        verdictEl.innerHTML = isCorrect
+          ? `<span class="verdict-icon">✓</span><div><div class="verdict-title">Correct! (${LETTERS[q.answer]})</div><div class="verdict-sub">Review the steps and distractor notes below to lock in the method.</div></div>`
+          : `<span class="verdict-icon">✗</span><div><div class="verdict-title">Not quite — You picked (${LETTERS[selected]}), correct answer is (${LETTERS[q.answer]})</div><div class="verdict-sub">Added automatically to your Wrong-Answers Report for Gemini review.</div></div>`;
+
+        const noteBox = document.getElementById('sheetNoteBox');
+        if (q.sheetNote) {
+          noteBox.classList.remove('hidden');
+          document.getElementById('sheetNoteText').textContent = q.sheetNote;
+        } else {
+          noteBox.classList.add('hidden');
+        }
+
+        const stepsEl = document.getElementById('stepsList');
+        stepsEl.innerHTML = '';
+        q.steps.forEach(step => {
+          const li = document.createElement('li');
+          li.textContent = step;
+          stepsEl.appendChild(li);
+        });
+
+        const notesEl = document.getElementById('optionNotesList');
+        notesEl.innerHTML = '';
+        q.optionNotes.forEach((note, idx) => {
+          const isRight = idx === q.answer;
+          const isPickedWrong = idx === selected && !isRight;
+          const div = document.createElement('div');
+          div.className = 'note-item' + (isRight ? ' ok' : (isPickedWrong ? ' bad' : ''));
+          div.innerHTML = `<span class="note-letter">(${LETTERS[idx]})</span>${escapeHtml(note)}`;
+          notesEl.appendChild(div);
+        });
+      } else {
+        solSec.classList.add('hidden');
+      }
+
+      btnPrev.disabled = state.currentIdxInFilter === 0;
+      btnNext.disabled = state.currentIdxInFilter >= list.length - 1;
+      btnClearOne.disabled = !isAnswered;
+    }
+
+    function renderAll() {
+      renderStats();
+      renderFilters();
+      renderTimeline();
+      renderQuestion();
+    }
+
+    // Timeline scroll buttons
+    document.getElementById('btnTimelineLeft').addEventListener('click', () => {
+      document.getElementById('timelineTrack').scrollBy({ left: -240, behavior: 'smooth' });
+    });
+    document.getElementById('btnTimelineRight').addEventListener('click', () => {
+      document.getElementById('timelineTrack').scrollBy({ left: 240, behavior: 'smooth' });
+    });
+
+    // Navigation Controls
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      if (state.currentIdxInFilter > 0) {
+        state.currentIdxInFilter--;
+        renderTimeline();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      if (state.currentIdxInFilter < list.length - 1) {
+        state.currentIdxInFilter++;
+        renderTimeline();
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('btnClearOne').addEventListener('click', () => {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      delete state.answers[q.id];
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('btnResetFilter').addEventListener('click', () => {
+      state.activeFilter = 'All';
+      state.currentIdxInFilter = 0;
+      renderAll();
+    });
+
+    // Grid Modal
+    function openGrid() {
+      const container = document.getElementById('gridContainer');
+      const current = getCurrentQuestion();
+      container.innerHTML = '';
+      QUESTIONS.forEach(q => {
+        const ans = state.answers[q.id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        let cls = 'grid-tile';
+        if (ans !== undefined) cls += (ans === q.answer ? ' ok' : ' bad');
+        if (current && current.id === q.id) cls += ' current';
+        btn.className = cls;
+        btn.textContent = `Q${q.id}`;
+        btn.addEventListener('click', () => {
+          state.activeFilter = 'All';
+          state.currentIdxInFilter = QUESTIONS.findIndex(item => item.id === q.id);
+          document.getElementById('gridModal').classList.add('hidden');
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        container.appendChild(btn);
+      });
+      document.getElementById('gridModal').classList.remove('hidden');
+    }
+
+    document.getElementById('btnOpenGrid').addEventListener('click', openGrid);
+    document.getElementById('btnCloseGrid').addEventListener('click', () => document.getElementById('gridModal').classList.add('hidden'));
+
+    // Reset All Confirmation Modal
+    document.getElementById('btnAskResetAll').addEventListener('click', () => {
+      document.getElementById('gridModal').classList.add('hidden');
+      document.getElementById('resetConfirmModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCancelReset').addEventListener('click', () => {
+      document.getElementById('resetConfirmModal').classList.add('hidden');
+    });
+    document.getElementById('btnConfirmReset').addEventListener('click', () => {
+      state.answers = {};
+      state.activeFilter = 'All';
+      state.currentIdxInFilter = 0;
+      saveState();
+      document.getElementById('resetConfirmModal').classList.add('hidden');
+      renderAll();
+      showToast('Progress reset!');
+    });
+
+    // Wrong Report Modal
+    function buildWrongReportText() {
+      const s = getStats();
+      const wrongQs = QUESTIONS.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer);
+      let lines = [];
+      lines.push(`EMP 031 — Fluid Dynamics Sheet Practice Report`);
+      lines.push(`Score: ${s.correct} correct / ${s.wrong} wrong out of ${s.answered} answered (${s.pct}% accuracy)`);
+      lines.push('');
+      lines.push(`Here are the ${wrongQs.length} questions I got wrong. Please analyze my mistakes, tell me which topics and exam traps I'm missing, and tell me exactly what to focus on next (in Egyptian Arabic):`);
+      lines.push('');
+      wrongQs.forEach((q, i) => {
+        const picked = state.answers[q.id];
+        lines.push(`${i + 1}. [Sheet Q${q.id} | Topic: ${q.topic}]`);
+        lines.push(`   Question: ${q.text}`);
+        lines.push(`   My Wrong Answer: (${LETTERS[picked]}) ${q.options[picked]}`);
+        lines.push(`   Correct Answer: (${LETTERS[q.answer]}) ${q.options[q.answer]}`);
+        lines.push('');
+      });
+      return lines.join('\n');
+    }
+
+    function openReport() {
+      const s = getStats();
+      document.getElementById('repCorrect').textContent = String(s.correct);
+      document.getElementById('repWrong').textContent = String(s.wrong);
+      document.getElementById('repAcc').textContent = `${s.pct}%`;
+
+      const topicEl = document.getElementById('topicBreakdown');
+      topicEl.innerHTML = '';
+      const coreTopics = ['Foundations & Continuity', 'Bernoulli & Pipes', 'Venturi Meter', 'Large Tank'];
+      coreTopics.forEach(t => {
+        const qs = QUESTIONS.filter(q => q.topic === t);
+        let c = 0, w = 0;
+        qs.forEach(q => {
+          if (state.answers[q.id] !== undefined) {
+            if (state.answers[q.id] === q.answer) c++;
+            else w++;
+          }
+        });
+        const ans = c + w;
+        const pct = ans > 0 ? Math.round((c / ans) * 100) : 0;
+        const row = document.createElement('div');
+        row.className = 'topic-row';
+        row.innerHTML = `
+          <div class="topic-top"><span>${t}</span><span>${c}✓ / ${w}✗ (${ans}/${qs.length})</span></div>
+          <div class="topic-bar"><div class="topic-bar-fill" style="width:${pct}%"></div></div>
+        `;
+        topicEl.appendChild(row);
+      });
+
+      const wrongQs = QUESTIONS.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer);
+      const listEl = document.getElementById('wrongListContainer');
+      const btnCopy = document.getElementById('btnCopyWrongReport');
+      const btnPracticeWrong = document.getElementById('btnPracticeWrong');
+
+      if (!wrongQs.length) {
+        listEl.innerHTML = `<p style="font-size:13px;color:var(--text-muted);text-align:center;padding:16px;background:var(--bg);border-radius:12px;border:1px solid var(--border);">No wrong answers yet! Answer some questions first.</p>`;
+        btnCopy.disabled = true;
+        btnPracticeWrong.classList.add('hidden');
+      } else {
+        btnCopy.disabled = false;
+        btnPracticeWrong.classList.remove('hidden');
+        listEl.innerHTML = '';
+        wrongQs.forEach(q => {
+          const picked = state.answers[q.id];
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'wrong-item';
+          item.innerHTML = `
+            <div class="wrong-top">
+              <span>Sheet Q${q.id} · ${q.topic}</span>
+              <span>You: (${LETTERS[picked]}) → Ans: (${LETTERS[q.answer]})</span>
+            </div>
+            <p class="wrong-q">${escapeHtml(q.text)}</p>
+          `;
+          item.addEventListener('click', () => {
+            state.activeFilter = 'All';
+            state.currentIdxInFilter = QUESTIONS.findIndex(x => x.id === q.id);
+            document.getElementById('reportModal').classList.add('hidden');
+            renderAll();
+          });
+          listEl.appendChild(item);
+        });
+      }
+      document.getElementById('reportModal').classList.remove('hidden');
+    }
+
+    document.getElementById('btnOpenReport').addEventListener('click', openReport);
+    document.getElementById('btnCloseReport').addEventListener('click', () => document.getElementById('reportModal').classList.add('hidden'));
+    document.getElementById('btnPracticeWrong').addEventListener('click', () => {
+      state.activeFilter = 'Wrong Only';
+      state.currentIdxInFilter = 0;
+      document.getElementById('reportModal').classList.add('hidden');
+      renderAll();
+    });
+    document.getElementById('btnCopyWrongReport').addEventListener('click', () => {
+      const txt = buildWrongReportText();
+      copyText(txt).then(() => showToast('Wrong-answers report copied! Paste it in Gemini chat.'));
+    });
+
+    // Floating Ask Gemini Modal
+    function buildCurrentQuestionPrompt() {
+      const q = getCurrentQuestion();
+      if (!q) return '';
+      const custom = document.getElementById('aiCustomPrompt').value.trim();
+      const picked = state.answers[q.id];
+      let lines = [];
+      lines.push(`I am solving EMP 031 (Physics 1 — Fluid Dynamics), Sheet Question Q${q.id} (${q.topic}):`);
+      if (q.givenFrom) lines.push(`Context: ${q.givenFrom}`);
+      lines.push(`Question: ${q.text}`);
+      lines.push(`Options:`);
+      q.options.forEach((o, i) => lines.push(`(${LETTERS[i]}) ${o}`));
+      if (picked !== undefined) {
+        lines.push(`My selected answer: (${LETTERS[picked]}) ${q.options[picked]}`);
+      }
+      lines.push('');
+      lines.push(custom || 'Please explain how to solve this step by step in Egyptian Arabic with English equations, and explain the key trick.');
+      return lines.join('\n');
+    }
+
+    document.getElementById('fabGemini').addEventListener('click', () => {
+      const q = getCurrentQuestion();
+      if (!q) {
+        showToast('Switch to a question first!');
+        return;
+      }
+      document.getElementById('aiModalQNum').textContent = `Sheet Q${q.id}`;
+      document.getElementById('aiHintText').textContent = q.hint;
+      document.getElementById('aiHintText').classList.add('hidden');
+      document.getElementById('btnToggleHint').textContent = 'Show Hint';
+      document.getElementById('aiCustomPrompt').value = '';
+      document.getElementById('geminiModal').classList.remove('hidden');
+    });
+
+    document.getElementById('btnCloseGemini').addEventListener('click', () => {
+      document.getElementById('geminiModal').classList.add('hidden');
+    });
+
+    document.getElementById('btnToggleHint').addEventListener('click', () => {
+      const hintEl = document.getElementById('aiHintText');
+      const btn = document.getElementById('btnToggleHint');
+      const hidden = hintEl.classList.toggle('hidden');
+      btn.textContent = hidden ? 'Show Hint' : 'Hide Hint';
+    });
+
+    document.querySelectorAll('.ai-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.getElementById('aiCustomPrompt').value = chip.getAttribute('data-prompt') || '';
+      });
+    });
+
+    document.getElementById('btnCopyOpenGemini').addEventListener('click', () => {
+      const prompt = buildCurrentQuestionPrompt();
+      copyText(prompt).then(() => {
+        showToast('Copied! Just Paste & Send in Gemini.');
+        window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+      });
+    });
+
+    document.getElementById('btnCopyPromptOnly').addEventListener('click', () => {
+      const prompt = buildCurrentQuestionPrompt();
+      copyText(prompt).then(() => showToast('Prompt copied! Paste it into Gemini anytime.'));
+    });
+
+    ['geminiModal', 'gridModal', 'reportModal', 'resetConfirmModal'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('click', (e) => {
+        if (e.target === el) el.classList.add('hidden');
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) return;
+      if (e.key === 'ArrowRight') document.getElementById('btnNext').click();
+      if (e.key === 'ArrowLeft') document.getElementById('btnPrev').click();
+    });
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
